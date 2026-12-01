@@ -4,39 +4,40 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Portal oficial del Registro Nacional de Hotelería y Alojamiento Turístico (SIRHAT) para establecimientos hoteleros y anfitriones de plataformas digitales." />
-  <title>SIRHAT | Registro Nacional de Hotelería y Alojamiento Turístico</title>
+  <title>SIRHAT | Registro de Hotelería y Alojamiento Turístico · Nuevo León</title>
   <style>
     :root {
-      --gov-navy: #13294B;
-      --gov-navy-dark: #0B1A33;
-      --gov-navy-light: #1E3F73;
-      --gov-burgundy: #6B1D36;
-      --gov-gold: #A68347;
-      --gov-gold-light: #F6F0E4;
-      --gov-bg: #F3F5F8;
+      /* Paleta Institucional Turismo Nuevo León (nl.gob.mx/es/turismo) */
+      --gov-navy: #FF6B00;          /* Primario: Naranja Nuevo León */
+      --gov-navy-dark: #14181D;     /* Carbón oscuro para cinta superior y footer */
+      --gov-navy-light: #E05A00;    /* Hover Naranja intenso */
+      --gov-burgundy: #C84B00;
+      --gov-gold: #FF8533;          /* Acento secundario cálido */
+      --gov-gold-light: #FFF4EB;    /* Fondo suave naranja claro */
+      --gov-bg: #F6F7F9;            /* Fondo neutro limpio */
       --gov-surface: #FFFFFF;
-      --gov-surface-subtle: #F8FAFC;
-      --gov-border: #D5DCE4;
-      --gov-border-strong: #B0BDCB;
-      --gov-ink: #182230;
-      --gov-ink-secondary: #475467;
-      --gov-ink-muted: #667085;
+      --gov-surface-subtle: #F9FAFB;
+      --gov-border: #DCE1E7;
+      --gov-border-strong: #B8C0CC;
+      --gov-ink: #1E242B;           /* Texto principal gris carbón */
+      --gov-ink-secondary: #4B5563;
+      --gov-ink-muted: #6B7280;
       --gov-success: #146C43;
       --gov-success-bg: #EAF6EF;
       --gov-success-border: #A3D9B8;
-      --gov-warning: #9A5B13;
-      --gov-warning-bg: #FEF6E7;
-      --gov-warning-border: #F2D08B;
+      --gov-warning: #B45309;
+      --gov-warning-bg: #FFFBEB;
+      --gov-warning-border: #FCD34D;
       --gov-error: #B42318;
       --gov-error-bg: #FEF3F2;
       --gov-error-border: #FECDCA;
       --radius-sm: 4px;
       --radius-md: 6px;
       --radius-lg: 8px;
-      --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
-      --shadow-md: 0 4px 12px rgba(16, 24, 40, 0.07);
+      --shadow-sm: 0 1px 3px rgba(20, 24, 29, 0.06);
+      --shadow-md: 0 4px 12px rgba(20, 24, 29, 0.08);
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      --font-serif: Georgia, "Times New Roman", serif;
+      --font-serif: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
@@ -74,11 +75,12 @@
       top: 8px;
     }
 
+    /* Cinta Superior Oficial */
     .gov-ribbon {
       background-color: var(--gov-navy-dark);
-      color: #E2E8F0;
+      color: #E5E7EB;
       font-size: 12px;
-      border-bottom: 2px solid var(--gov-gold);
+      border-bottom: 3px solid var(--gov-navy);
     }
     .gov-ribbon-inner {
       max-width: 1120px;
@@ -101,15 +103,17 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      color: #F6E6C6;
+      color: #FF9E5E;
+      font-weight: 600;
     }
     .gov-ribbon-right {
       display: flex;
       align-items: center;
       gap: 16px;
-      color: #CBD5E1;
+      color: #D1D5DB;
     }
 
+    /* Encabezado Institucional */
     .site-header {
       background-color: var(--gov-surface);
       border-bottom: 1px solid var(--gov-border);
@@ -141,21 +145,21 @@
       justify-content: center;
       background-color: var(--gov-navy);
       border-radius: var(--radius-md);
-      border: 1px solid var(--gov-gold);
+      border: 1px solid var(--gov-navy-light);
     }
     .brand-text-eyebrow {
       font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--gov-gold);
+      color: var(--gov-navy);
       margin-bottom: 2px;
     }
     .brand-title {
       font-family: var(--font-serif);
       font-size: 19px;
-      font-weight: 700;
-      color: var(--gov-navy);
+      font-weight: 800;
+      color: var(--gov-ink);
       margin: 0;
       line-height: 1.2;
     }
@@ -188,7 +192,7 @@
       gap: 7px;
     }
     .nav-btn:hover {
-      background-color: var(--gov-surface-subtle);
+      background-color: var(--gov-gold-light);
       color: var(--gov-navy);
     }
     .nav-btn.active {
@@ -196,15 +200,16 @@
       color: #FFFFFF;
     }
 
+    /* Banner Principal Estilo Turismo NL */
     .page-banner {
-      background: linear-gradient(135deg, var(--gov-navy) 0%, var(--gov-navy-light) 100%);
+      background: linear-gradient(135deg, #1E242B 0%, #2D353F 65%, #3B281E 100%);
       color: #FFFFFF;
-      border-bottom: 3px solid var(--gov-gold);
+      border-bottom: 4px solid var(--gov-navy);
     }
     .page-banner-inner {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 24px 20px;
+      padding: 26px 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: flex-end;
@@ -213,17 +218,17 @@
     }
     .breadcrumb {
       font-size: 12px;
-      color: #CBD5E1;
+      color: #D1D5DB;
       margin-bottom: 6px;
     }
     .breadcrumb span {
-      color: #F6E6C6;
+      color: #FF9E5E;
       font-weight: 600;
     }
     .page-banner h1 {
       font-family: var(--font-serif);
       font-size: 25px;
-      font-weight: 700;
+      font-weight: 800;
       margin: 0 0 6px;
       line-height: 1.25;
       letter-spacing: -0.01em;
@@ -231,16 +236,16 @@
     .page-banner p {
       margin: 0;
       font-size: 14px;
-      color: #E2E8F0;
+      color: #E5E7EB;
       max-width: 720px;
     }
     .banner-meta {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 107, 0, 0.14);
+      border: 1px solid rgba(255, 107, 0, 0.45);
       border-radius: var(--radius-md);
       padding: 10px 14px;
       font-size: 12.5px;
-      color: #F8FAFC;
+      color: #FFFFFF;
       min-width: 220px;
     }
     .banner-meta strong {
@@ -248,7 +253,7 @@
       font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: #F6E6C6;
+      color: #FF9E5E;
       margin-bottom: 3px;
     }
 
@@ -265,6 +270,7 @@
       display: block;
     }
 
+    /* Stepper */
     .stepper-card {
       background: var(--gov-surface);
       border: 1px solid var(--gov-border);
@@ -294,7 +300,7 @@
     }
     .step-item.active {
       border-color: var(--gov-navy);
-      background: #EEF3FA;
+      background: var(--gov-gold-light);
     }
     .step-item.completed {
       border-color: var(--gov-success-border);
@@ -373,7 +379,8 @@
       margin: 0;
       font-family: var(--font-serif);
       font-size: 19px;
-      color: var(--gov-navy);
+      font-weight: 700;
+      color: var(--gov-ink);
     }
     .card-header p {
       margin: 4px 0 0;
@@ -404,7 +411,7 @@
     .form-section {
       margin-bottom: 26px;
       padding-bottom: 22px;
-      border-bottom: 1px solid #E5EAF0;
+      border-bottom: 1px solid #E5E7EB;
     }
     .form-section:last-child {
       margin-bottom: 0;
@@ -414,7 +421,7 @@
     .form-section-title {
       font-size: 14.5px;
       font-weight: 700;
-      color: var(--gov-navy);
+      color: var(--gov-ink);
       margin: 0 0 4px;
       display: flex;
       align-items: center;
@@ -444,7 +451,7 @@
       transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
     }
     .modality-option:hover {
-      border-color: var(--gov-navy-light);
+      border-color: var(--gov-navy);
       background: var(--gov-surface-subtle);
     }
     .modality-option input[type="radio"] {
@@ -454,8 +461,8 @@
     }
     .modality-option.selected {
       border-color: var(--gov-navy);
-      background: #F0F4FA;
-      box-shadow: 0 0 0 2px rgba(19, 41, 75, 0.12);
+      background: var(--gov-gold-light);
+      box-shadow: 0 0 0 2px rgba(255, 107, 0, 0.16);
     }
     .modality-header {
       display: flex;
@@ -466,7 +473,7 @@
     .modality-title {
       font-size: 14px;
       font-weight: 700;
-      color: var(--gov-navy);
+      color: var(--gov-ink);
     }
     .modality-radio-dot {
       width: 18px;
@@ -497,12 +504,12 @@
       display: inline-block;
       align-self: flex-start;
       margin-top: 2px;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 3px;
       font-size: 11px;
-      font-weight: 600;
-      background: var(--gov-gold-light);
-      color: #6B4F1D;
+      font-weight: 700;
+      background: #FFE5D0;
+      color: #9A3412;
     }
 
     .form-grid {
@@ -582,7 +589,7 @@
     textarea:focus {
       outline: none;
       border-color: var(--gov-navy);
-      box-shadow: 0 0 0 3px rgba(19, 41, 75, 0.12);
+      box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.15);
     }
     input.uppercase {
       text-transform: uppercase;
@@ -620,7 +627,7 @@
     }
 
     .conditional-panel {
-      background: #F8FAFC;
+      background: #F9FAFB;
       border: 1px solid var(--gov-border);
       border-left: 3px solid var(--gov-navy);
       border-radius: var(--radius-md);
@@ -628,13 +635,13 @@
       margin-top: 14px;
     }
     .conditional-panel.gold-accent {
-      border-left-color: var(--gov-gold);
+      border-left-color: var(--gov-ink);
     }
     .conditional-panel h3 {
       margin: 0 0 12px;
       font-size: 14px;
       font-weight: 700;
-      color: var(--gov-navy);
+      color: var(--gov-ink);
     }
     .hidden {
       display: none !important;
@@ -690,12 +697,12 @@
       white-space: nowrap;
     }
     .badge-required {
-      background: #EEF2F6;
-      color: var(--gov-navy);
-      border: 1px solid var(--gov-border);
+      background: var(--gov-gold-light);
+      color: #9A3412;
+      border: 1px solid #FDBA74;
     }
     .badge-optional {
-      background: #F8FAFC;
+      background: #F3F4F6;
       color: var(--gov-ink-muted);
       border: 1px solid var(--gov-border);
     }
@@ -722,7 +729,7 @@
     .dropzone:hover,
     .dropzone.dragover {
       border-color: var(--gov-navy);
-      background: #EEF3FA;
+      background: var(--gov-gold-light);
     }
     .dropzone input[type="file"] {
       display: none;
@@ -806,12 +813,13 @@
     }
     .btn-secondary {
       background-color: #FFFFFF;
-      color: var(--gov-navy);
+      color: var(--gov-ink);
       border-color: var(--gov-border-strong);
     }
     .btn-secondary:hover:not(:disabled) {
-      background-color: var(--gov-surface-subtle);
+      background-color: var(--gov-gold-light);
       border-color: var(--gov-navy);
+      color: var(--gov-navy);
     }
     .btn-ghost {
       background: transparent;
@@ -844,12 +852,12 @@
       margin: 0 0 10px;
       font-size: 14px;
       font-weight: 700;
-      color: var(--gov-navy);
+      color: var(--gov-ink);
       display: flex;
       align-items: center;
       gap: 7px;
       padding-bottom: 8px;
-      border-bottom: 1px solid #E5EAF0;
+      border-bottom: 1px solid #E5E7EB;
     }
     .info-box p, .info-box li {
       font-size: 13px;
@@ -864,7 +872,7 @@
     }
     .progress-bar-wrap {
       height: 8px;
-      background: #E2E8F0;
+      background: #E5E7EB;
       border-radius: 999px;
       overflow: hidden;
       margin: 8px 0 6px;
@@ -894,9 +902,9 @@
       border: 1px solid transparent;
     }
     .alert-info {
-      background: #EEF4FA;
-      border-color: #C2D6EC;
-      color: #16355E;
+      background: var(--gov-gold-light);
+      border-color: #FDBA74;
+      color: #7C2D12;
     }
     .alert-error {
       background: var(--gov-error-bg);
@@ -927,7 +935,7 @@
       margin: 0;
       font-size: 13.5px;
       font-weight: 700;
-      color: var(--gov-navy);
+      color: var(--gov-ink);
     }
     .summary-table {
       width: 100%;
@@ -956,7 +964,7 @@
     }
 
     .receipt-box {
-      border: 2px solid var(--gov-navy);
+      border: 2px solid var(--gov-ink);
       border-radius: var(--radius-md);
       padding: 28px;
       background: #FFFFFF;
@@ -968,7 +976,7 @@
       justify-content: space-between;
       gap: 16px;
       padding-bottom: 18px;
-      border-bottom: 2px solid var(--gov-gold);
+      border-bottom: 3px solid var(--gov-navy);
       margin-bottom: 20px;
     }
     .receipt-folio {
@@ -976,10 +984,10 @@
       font-size: 20px;
       font-weight: 700;
       color: var(--gov-navy);
-      background: #EEF3FA;
+      background: var(--gov-gold-light);
       padding: 8px 14px;
       border-radius: var(--radius-sm);
-      border: 1px solid #C2D6EC;
+      border: 1px solid #FDBA74;
     }
     .receipt-seal {
       display: flex;
@@ -1025,7 +1033,7 @@
       text-align: left;
       padding: 11px 14px;
       background: var(--gov-surface-subtle);
-      color: var(--gov-navy);
+      color: var(--gov-ink);
       font-weight: 700;
       border-bottom: 1px solid var(--gov-border);
       white-space: nowrap;
@@ -1048,8 +1056,8 @@
 
     .site-footer {
       background-color: var(--gov-navy-dark);
-      color: #CBD5E1;
-      border-top: 3px solid var(--gov-gold);
+      color: #D1D5DB;
+      border-top: 4px solid var(--gov-navy);
       margin-top: 48px;
       font-size: 13px;
     }
@@ -1072,7 +1080,7 @@
       padding: 14px 20px;
       text-align: center;
       font-size: 12px;
-      color: #94A3B8;
+      color: #9CA3AF;
     }
 
     @media (max-width: 900px) {
@@ -1159,10 +1167,10 @@
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"/>
           </svg>
-          Portal Oficial de Gobierno
+          Portal Oficial · Gobierno de Nuevo León
         </span>
         <span>·</span>
-        <span>Secretaría de Turismo y Desarrollo Económico</span>
+        <span>Secretaría de Turismo</span>
       </div>
       <div class="gov-ribbon-right">
         <span>Trámite gratuito</span>
@@ -1176,7 +1184,7 @@
     <div class="header-inner">
       <div class="brand">
         <div class="brand-emblem" aria-hidden="true">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F6E6C6" stroke-width="1.75">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.85">
             <path d="M3 21h18"/>
             <path d="M5 21V7l7-4 7 4v14"/>
             <path d="M9 21v-6h6v6"/>
@@ -1211,7 +1219,7 @@
   <section class="page-banner">
     <div class="page-banner-inner">
       <div>
-        <div class="breadcrumb">Inicio &nbsp;/&nbsp; Trámites y Servicios &nbsp;/&nbsp; <span>Registro Nacional de Alojamiento</span></div>
+        <div class="breadcrumb">Inicio &nbsp;/&nbsp; Turismo &nbsp;/&nbsp; <span>Registro Estatal de Alojamiento</span></div>
         <h1>Registro de Empresas Hoteleras y Anfitriones de Alojamiento</h1>
         <p>Inscripción obligatoria al Padrón Oficial de Prestadores de Servicios de Hospedaje para hoteles tradicionales, posadas, hostales y viviendas temporales ofertadas en plataformas digitales (Airbnb, Booking, Vrbo y similares).</p>
       </div>
@@ -1325,7 +1333,7 @@
                     <div class="form-grid">
                       <div class="field col-span-2">
                         <label for="nombreComercial">Nombre Comercial o Título del Alojamiento <span class="req">*</span></label>
-                        <input type="text" id="nombreComercial" name="nombreComercial" placeholder="Ej. Hotel Gran Mirador / Loft Centro Histórico" required />
+                        <input type="text" id="nombreComercial" name="nombreComercial" placeholder="Ej. Hotel Gran Mirador / Loft Barrio Antiguo" required />
                         <span class="field-error-msg">Ingrese el nombre comercial del establecimiento o inmueble.</span>
                       </div>
 
@@ -1337,7 +1345,7 @@
 
                       <div class="field">
                         <label for="telefonoContacto">Teléfono de Contacto <span class="req">*</span></label>
-                        <input type="tel" id="telefonoContacto" name="telefonoContacto" placeholder="Ej. +52 55 1234 5678" required />
+                        <input type="tel" id="telefonoContacto" name="telefonoContacto" placeholder="Ej. +52 81 1234 5678" required />
                         <span class="field-error-msg">Ingrese un número telefónico de contacto válido.</span>
                       </div>
 
@@ -1458,32 +1466,32 @@
                     <div class="form-grid-3">
                       <div class="field col-span-2">
                         <label for="calle">Calle y Número Exterior / Interior <span class="req">*</span></label>
-                        <input type="text" id="calle" name="calle" placeholder="Av. Reforma No. 245, Int. 4B" required />
+                        <input type="text" id="calle" name="calle" placeholder="Av. Constitución No. 245, Int. 4B" required />
                         <span class="field-error-msg">Ingrese la calle y número.</span>
                       </div>
 
                       <div class="field">
                         <label for="codigoPostal">Código Postal <span class="req">*</span></label>
-                        <input type="text" id="codigoPostal" name="codigoPostal" maxlength="10" placeholder="Ej. 06500" required />
+                        <input type="text" id="codigoPostal" name="codigoPostal" maxlength="10" placeholder="Ej. 64000" required />
                         <span class="field-error-msg">Ingrese el código postal.</span>
                       </div>
 
                       <div class="field">
                         <label for="colonia">Colonia / Localidad <span class="req">*</span></label>
-                        <input type="text" id="colonia" name="colonia" placeholder="Ej. Juárez" required />
+                        <input type="text" id="colonia" name="colonia" placeholder="Ej. Centro" required />
                         <span class="field-error-msg">Ingrese la colonia o localidad.</span>
                       </div>
 
                       <div class="field">
-                        <label for="municipio">Municipio / Alcaldía <span class="req">*</span></label>
-                        <input type="text" id="municipio" name="municipio" placeholder="Ej. Cuauhtémoc" required />
-                        <span class="field-error-msg">Ingrese el municipio o alcaldía.</span>
+                        <label for="municipio">Municipio <span class="req">*</span></label>
+                        <input type="text" id="municipio" name="municipio" placeholder="Ej. Monterrey" required />
+                        <span class="field-error-msg">Ingrese el municipio.</span>
                       </div>
 
                       <div class="field">
-                        <label for="estado">Entidad Federativa / Provincia <span class="req">*</span></label>
-                        <input type="text" id="estado" name="estado" placeholder="Ej. Ciudad de México" required />
-                        <span class="field-error-msg">Ingrese la entidad o provincia.</span>
+                        <label for="estado">Entidad Federativa <span class="req">*</span></label>
+                        <input type="text" id="estado" name="estado" placeholder="Ej. Nuevo León" required />
+                        <span class="field-error-msg">Ingrese la entidad federativa.</span>
                       </div>
                     </div>
                   </div>
@@ -1814,15 +1822,15 @@
             </ul>
           </div>
 
-          <div class="info-box" style="background: var(--gov-gold-light); border-color: #DEC89B;">
-            <h3 style="border-bottom-color: #DEC89B; color: #5C4318;">
+          <div class="info-box" style="background: var(--gov-gold-light); border-color: #FDBA74;">
+            <h3 style="border-bottom-color: #FDBA74; color: #9A3412;">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
               Mesa de Ayuda Fiscal
             </h3>
-            <p style="margin: 0 0 8px; color: #4A3715;">¿Dudas sobre su régimen tributario o la carga de constancias?</p>
-            <p style="margin: 0; font-size: 12.5px; color: #4A3715;">
+            <p style="margin: 0 0 8px; color: #7C2D12;">¿Dudas sobre su régimen tributario o la carga de constancias?</p>
+            <p style="margin: 0; font-size: 12.5px; color: #7C2D12;">
               <strong>Horario:</strong> Lunes a Viernes, 09:00 a 18:00 h.<br />
-              <strong>Correo:</strong> padron.turistico@gob.ejemplo
+              <strong>Correo:</strong> padron.turistico@nl.gob.mx
             </p>
           </div>
         </aside>
@@ -1913,7 +1921,7 @@
         <div class="card-header">
           <div>
             <h2>Marco Jurídico y Fundamento Legal</h2>
-            <p>Disposiciones generales aplicables al Registro Nacional de Turismo y Alojamiento</p>
+            <p>Disposiciones generales aplicables al Registro Estatal de Turismo y Alojamiento</p>
           </div>
         </div>
         <div class="card-body" style="font-size: 14px; color: var(--gov-ink-secondary);">
@@ -1928,14 +1936,14 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <div>
-        <div class="footer-title">Secretaría de Turismo · Dirección General de Regulación Turística</div>
-        <p style="margin: 0; line-height: 1.6; color: #94A3B8;">
+        <div class="footer-title">Secretaría de Turismo de Nuevo León · Dirección General de Regulación Turística</div>
+        <p style="margin: 0; line-height: 1.6; color: #9CA3AF;">
           Sistema Institucional de Registro de Hotelería y Alojamiento Turístico (SIRHAT). Todos los datos recabados están protegidos conforme a la Ley General de Protección de Datos Personales en Posesión de Sujetos Obligados.
         </p>
       </div>
       <div>
         <div class="footer-title">Enlaces Institucionales</div>
-        <div style="display: flex; flex-direction: column; gap: 6px; color: #94A3B8;">
+        <div style="display: flex; flex-direction: column; gap: 6px; color: #9CA3AF;">
           <span>Aviso de Privacidad Integral</span>
           <span>Transparencia y Datos Abiertos</span>
           <span>Marco Normativo Turístico</span>
@@ -1943,15 +1951,15 @@
       </div>
       <div>
         <div class="footer-title">Contacto Oficial</div>
-        <div style="display: flex; flex-direction: column; gap: 6px; color: #94A3B8;">
+        <div style="display: flex; flex-direction: column; gap: 6px; color: #9CA3AF;">
           <span>Tel: 800-887-4766</span>
-          <span>padron.turistico@gob.ejemplo</span>
-          <span>Av. Institucional No. 100, Centro</span>
+          <span>padron.turistico@nl.gob.mx</span>
+          <span>Monterrey, Nuevo León, México</span>
         </div>
       </div>
     </div>
     <div class="footer-bottom">
-      Gobierno Nacional · Portal Institucional de Registro Turístico · Ejercicio Fiscal 2026
+      Gobierno del Estado de Nuevo León · Portal Institucional de Registro Turístico · Ejercicio Fiscal 2026
     </div>
   </footer>
 
@@ -1976,15 +1984,15 @@
           clasificacionEstrellas: '4 Estrellas',
           numHabitaciones: '38',
           capacidadHuespedes: '92',
-          ubicacion: 'Av. Juárez No. 118, Col. Centro, Guadalajara, Jalisco, C.P. 44100',
+          ubicacion: 'Av. Constitución No. 118, Col. Centro, Monterrey, Nuevo León, C.P. 64000',
           correoContacto: 'direccion@palaciodelparque.ejemplo',
-          telefonoContacto: '+52 33 3614 2200',
+          telefonoContacto: '+52 81 3614 2200',
           tipoPersona: 'moral',
           razonSocial: 'Operadora Hotelera del Parque S.A. de C.V.',
           idFiscal: 'OHP180522K91',
           regimenFiscal: 'General de Ley Personas Morales',
           estatusISH: 'Inscrito con padrón estatal vigente',
-          folioISH: 'ISH-JAL-00841',
+          folioISH: 'ISH-NL-00841',
           emiteFactura: 'Sí, directamente',
           documentos: ['Constancia_Situacion_Fiscal.pdf', 'Opinion_Cumplimiento_Positiva.pdf', 'INE_Representante.pdf', 'Comprobante_Domicilio.pdf', 'Licencia_Municipal.pdf'],
           selloDigital: '9F4A-71C2-88E0-4B19-D3A6-55F1-0E8B-2C47'
@@ -1995,14 +2003,14 @@
           estatus: 'Inscrito y Validado',
           modalidad: 'plataforma',
           modalidadLabel: 'Alojamiento Digital (Airbnb)',
-          nombreComercial: 'Loft Terraza Roma Norte',
+          nombreComercial: 'Loft Terraza Barrio Antiguo',
           plataformas: ['Airbnb', 'Booking.com'],
           tipoInmueble: 'Departamento completo',
           numUnidades: '2',
           capacidadHuespedes: '6',
-          ubicacion: 'Calle Orizaba No. 84, Int. 302, Col. Roma Norte, Cuauhtémoc, Ciudad de México, C.P. 06700',
-          correoContacto: 'anfitrion.roma@correo.ejemplo',
-          telefonoContacto: '+52 55 4890 1122',
+          ubicacion: 'Calle Morelos No. 84, Int. 302, Col. Centro, Monterrey, Nuevo León, C.P. 64000',
+          correoContacto: 'anfitrion.barrio@correo.ejemplo',
+          telefonoContacto: '+52 81 4890 1122',
           tipoPersona: 'fisica',
           razonSocial: 'María Fernanda López Mendoza',
           idFiscal: 'LOMM890714H12',
@@ -2010,7 +2018,7 @@
           estatusISH: 'Retención directa por plataforma digital',
           folioISH: 'No aplica (Retención plataforma)',
           emiteFactura: 'Sí, a través de plataforma',
-          documentos: ['CSF_LopezMendoza.pdf', 'Opinion_Cumplimiento_Nov2026.pdf', 'Identificacion_Oficial.jpg', 'Recibo_CFE_Orizaba84.pdf'],
+          documentos: ['CSF_LopezMendoza.pdf', 'Opinion_Cumplimiento_Nov2026.pdf', 'Identificacion_Oficial.jpg', 'Recibo_CFE_Morelos84.pdf'],
           selloDigital: '3C8E-19A4-6D72-F015-B84C-92D0-7A3E-61F8'
         }
       ];
@@ -2605,8 +2613,8 @@
         return `
           <div class="receipt-header">
             <div>
-              <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--gov-gold); font-weight:700;">Secretaría de Turismo · Padrón Oficial</div>
-              <h2 style="margin:4px 0 2px; font-family:var(--font-serif); color:var(--gov-navy); font-size:21px;">Acuse de Inscripción al Registro Turístico</h2>
+              <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--gov-navy); font-weight:700;">Secretaría de Turismo · Padrón Oficial</div>
+              <h2 style="margin:4px 0 2px; font-family:var(--font-serif); color:var(--gov-ink); font-size:21px;">Acuse de Inscripción al Registro Turístico</h2>
               <div style="font-size:12.5px; color:var(--gov-ink-secondary);">Fecha y hora de emisión: ${escapeHtml(rec.fechaRegistro)}</div>
             </div>
             <div style="text-align:right;">
@@ -2630,16 +2638,16 @@
 
           <div class="receipt-seal">
             <svg width="68" height="68" viewBox="0 0 68 68" aria-label="Código QR de verificación institucional" style="flex-shrink:0; border:1px solid var(--gov-border); background:#fff; padding:4px;">
-              <rect x="4" y="4" width="18" height="18" fill="#13294B"/><rect x="7" y="7" width="12" height="12" fill="#fff"/><rect x="10" y="10" width="6" height="6" fill="#13294B"/>
-              <rect x="46" y="4" width="18" height="18" fill="#13294B"/><rect x="49" y="7" width="12" height="12" fill="#fff"/><rect x="52" y="10" width="6" height="6" fill="#13294B"/>
-              <rect x="4" y="46" width="18" height="18" fill="#13294B"/><rect x="7" y="49" width="12" height="12" fill="#fff"/><rect x="10" y="52" width="6" height="6" fill="#13294B"/>
-              <rect x="28" y="8" width="6" height="6" fill="#13294B"/><rect x="36" y="14" width="6" height="6" fill="#13294B"/>
-              <rect x="28" y="26" width="12" height="12" fill="#A68347"/><rect x="10" y="28" width="8" height="8" fill="#13294B"/>
-              <rect x="48" y="28" width="10" height="6" fill="#13294B"/><rect x="28" y="46" width="8" height="8" fill="#13294B"/>
-              <rect x="42" y="42" width="14" height="6" fill="#13294B"/><rect x="46" y="54" width="14" height="8" fill="#13294B"/>
+              <rect x="4" y="4" width="18" height="18" fill="#1E242B"/><rect x="7" y="7" width="12" height="12" fill="#fff"/><rect x="10" y="10" width="6" height="6" fill="#1E242B"/>
+              <rect x="46" y="4" width="18" height="18" fill="#1E242B"/><rect x="49" y="7" width="12" height="12" fill="#fff"/><rect x="52" y="10" width="6" height="6" fill="#1E242B"/>
+              <rect x="4" y="46" width="18" height="18" fill="#1E242B"/><rect x="7" y="49" width="12" height="12" fill="#fff"/><rect x="10" y="52" width="6" height="6" fill="#1E242B"/>
+              <rect x="28" y="8" width="6" height="6" fill="#1E242B"/><rect x="36" y="14" width="6" height="6" fill="#1E242B"/>
+              <rect x="28" y="26" width="12" height="12" fill="#FF6B00"/><rect x="10" y="28" width="8" height="8" fill="#1E242B"/>
+              <rect x="48" y="28" width="10" height="6" fill="#1E242B"/><rect x="28" y="46" width="8" height="8" fill="#1E242B"/>
+              <rect x="42" y="42" width="14" height="6" fill="#1E242B"/><rect x="46" y="54" width="14" height="8" fill="#1E242B"/>
             </svg>
             <div>
-              <div style="font-size:12px; font-weight:700; color:var(--gov-navy); margin-bottom:4px;">Sello Digital de Validación Institucional</div>
+              <div style="font-size:12px; font-weight:700; color:var(--gov-ink); margin-bottom:4px;">Sello Digital de Validación Institucional</div>
               <div class="seal-hash">${escapeHtml(rec.selloDigital)}</div>
               <div style="font-size:11.5px; color:var(--gov-ink-muted); margin-top:4px;">Este acuse acredita la inscripción ante la Secretaría de Turismo. Conserve su folio para exhibirlo en su establecimiento o perfil de plataforma digital.</div>
             </div>
