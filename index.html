@@ -136,16 +136,13 @@
       text-decoration: none;
       color: inherit;
     }
-    .brand-emblem {
-      width: 48px;
-      height: 48px;
+    .brand-logo-img {
+      height: 54px;
+      width: auto;
+      max-width: 190px;
+      object-fit: contain;
       flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background-color: var(--gov-navy);
-      border-radius: var(--radius-md);
-      border: 1px solid var(--gov-navy-light);
+      display: block;
     }
     .brand-text-eyebrow {
       font-size: 11px;
@@ -1183,14 +1180,7 @@
   <header class="site-header">
     <div class="header-inner">
       <div class="brand">
-        <div class="brand-emblem" aria-hidden="true">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.85">
-            <path d="M3 21h18"/>
-            <path d="M5 21V7l7-4 7 4v14"/>
-            <path d="M9 21v-6h6v6"/>
-            <path d="M9 10h.01M15 10h.01M12 10h.01"/>
-          </svg>
-        </div>
+        <img src="images.png" alt="Logotipo Institucional Secretaría de Turismo Nuevo León" class="brand-logo-img" />
         <div>
           <div class="brand-text-eyebrow">Dirección General de Regulación Turística</div>
           <p class="brand-title">SIRHAT · Padrón de Alojamiento Turístico</p>
