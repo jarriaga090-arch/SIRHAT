@@ -1,0 +1,2868 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portal oficial del Registro Nacional de Hotelería y Alojamiento Turístico (SIRHAT) para establecimientos hoteleros y anfitriones de plataformas digitales." />
+  <title>SIRHAT | Registro Nacional de Hotelería y Alojamiento Turístico</title>
+  <style>
+    :root {
+      --gov-navy: #13294B;
+      --gov-navy-dark: #0B1A33;
+      --gov-navy-light: #1E3F73;
+      --gov-burgundy: #6B1D36;
+      --gov-gold: #A68347;
+      --gov-gold-light: #F6F0E4;
+      --gov-bg: #F3F5F8;
+      --gov-surface: #FFFFFF;
+      --gov-surface-subtle: #F8FAFC;
+      --gov-border: #D5DCE4;
+      --gov-border-strong: #B0BDCB;
+      --gov-ink: #182230;
+      --gov-ink-secondary: #475467;
+      --gov-ink-muted: #667085;
+      --gov-success: #146C43;
+      --gov-success-bg: #EAF6EF;
+      --gov-success-border: #A3D9B8;
+      --gov-warning: #9A5B13;
+      --gov-warning-bg: #FEF6E7;
+      --gov-warning-border: #F2D08B;
+      --gov-error: #B42318;
+      --gov-error-bg: #FEF3F2;
+      --gov-error-border: #FECDCA;
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --radius-lg: 8px;
+      --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
+      --shadow-md: 0 4px 12px rgba(16, 24, 40, 0.07);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-serif: Georgia, "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--gov-ink);
+      background-color: var(--gov-bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--gov-navy);
+      color: #fff;
+      padding: 8px 16px;
+      z-index: 1000;
+      font-size: 13px;
+    }
+    .skip-link:focus {
+      left: 8px;
+      top: 8px;
+    }
+
+    .gov-ribbon {
+      background-color: var(--gov-navy-dark);
+      color: #E2E8F0;
+      font-size: 12px;
+      border-bottom: 2px solid var(--gov-gold);
+    }
+    .gov-ribbon-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 7px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .gov-ribbon-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+    .gov-ribbon-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: #F6E6C6;
+    }
+    .gov-ribbon-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      color: #CBD5E1;
+    }
+
+    .site-header {
+      background-color: var(--gov-surface);
+      border-bottom: 1px solid var(--gov-border);
+      box-shadow: var(--shadow-sm);
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .brand-emblem {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--gov-navy);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--gov-gold);
+    }
+    .brand-text-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gov-gold);
+      margin-bottom: 2px;
+    }
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--gov-navy);
+      margin: 0;
+      line-height: 1.2;
+    }
+    .brand-subtitle {
+      font-size: 12.5px;
+      color: var(--gov-ink-secondary);
+      margin: 2px 0 0;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-btn {
+      appearance: none;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--gov-ink-secondary);
+      cursor: pointer;
+      transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .nav-btn:hover {
+      background-color: var(--gov-surface-subtle);
+      color: var(--gov-navy);
+    }
+    .nav-btn.active {
+      background-color: var(--gov-navy);
+      color: #FFFFFF;
+    }
+
+    .page-banner {
+      background: linear-gradient(135deg, var(--gov-navy) 0%, var(--gov-navy-light) 100%);
+      color: #FFFFFF;
+      border-bottom: 3px solid var(--gov-gold);
+    }
+    .page-banner-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .breadcrumb {
+      font-size: 12px;
+      color: #CBD5E1;
+      margin-bottom: 6px;
+    }
+    .breadcrumb span {
+      color: #F6E6C6;
+      font-weight: 600;
+    }
+    .page-banner h1 {
+      font-family: var(--font-serif);
+      font-size: 25px;
+      font-weight: 700;
+      margin: 0 0 6px;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    .page-banner p {
+      margin: 0;
+      font-size: 14px;
+      color: #E2E8F0;
+      max-width: 720px;
+    }
+    .banner-meta {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      font-size: 12.5px;
+      color: #F8FAFC;
+      min-width: 220px;
+    }
+    .banner-meta strong {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #F6E6C6;
+      margin-bottom: 3px;
+    }
+
+    .main-container {
+      max-width: 1120px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
+    }
+
+    .view-section {
+      display: none;
+    }
+    .view-section.active {
+      display: block;
+    }
+
+    .stepper-card {
+      background: var(--gov-surface);
+      border: 1px solid var(--gov-border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--gov-border);
+      background: var(--gov-surface-subtle);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .step-item.active {
+      border-color: var(--gov-navy);
+      background: #EEF3FA;
+    }
+    .step-item.completed {
+      border-color: var(--gov-success-border);
+      background: var(--gov-success-bg);
+    }
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+      background: #FFFFFF;
+      color: var(--gov-ink-secondary);
+      border: 1.5px solid var(--gov-border-strong);
+    }
+    .step-item.active .step-num {
+      background: var(--gov-navy);
+      color: #FFFFFF;
+      border-color: var(--gov-navy);
+    }
+    .step-item.completed .step-num {
+      background: var(--gov-success);
+      color: #FFFFFF;
+      border-color: var(--gov-success);
+    }
+    .step-info {
+      min-width: 0;
+    }
+    .step-label {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gov-ink-muted);
+      font-weight: 600;
+    }
+    .step-title {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gov-ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--gov-surface);
+      border: 1px solid var(--gov-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .card-header {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--gov-border);
+      background: var(--gov-surface-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .card-header h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 19px;
+      color: var(--gov-navy);
+    }
+    .card-header p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--gov-ink-secondary);
+    }
+    .card-body {
+      padding: 24px;
+    }
+    .card-footer {
+      padding: 16px 24px;
+      border-top: 1px solid var(--gov-border);
+      background: var(--gov-surface-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .form-step {
+      display: none;
+    }
+    .form-step.active {
+      display: block;
+    }
+
+    .form-section {
+      margin-bottom: 26px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid #E5EAF0;
+    }
+    .form-section:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    .form-section-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--gov-navy);
+      margin: 0 0 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .form-section-desc {
+      font-size: 13px;
+      color: var(--gov-ink-secondary);
+      margin: 0 0 16px;
+    }
+
+    .modality-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .modality-option {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 14px;
+      border: 1.5px solid var(--gov-border);
+      border-radius: var(--radius-md);
+      background: #FFFFFF;
+      cursor: pointer;
+      transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+    }
+    .modality-option:hover {
+      border-color: var(--gov-navy-light);
+      background: var(--gov-surface-subtle);
+    }
+    .modality-option input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .modality-option.selected {
+      border-color: var(--gov-navy);
+      background: #F0F4FA;
+      box-shadow: 0 0 0 2px rgba(19, 41, 75, 0.12);
+    }
+    .modality-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .modality-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gov-navy);
+    }
+    .modality-radio-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid var(--gov-border-strong);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modality-option.selected .modality-radio-dot {
+      border-color: var(--gov-navy);
+    }
+    .modality-option.selected .modality-radio-dot::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gov-navy);
+    }
+    .modality-desc {
+      font-size: 12.5px;
+      color: var(--gov-ink-secondary);
+      line-height: 1.4;
+    }
+    .modality-tag {
+      display: inline-block;
+      align-self: flex-start;
+      margin-top: 2px;
+      padding: 2px 7px;
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--gov-gold-light);
+      color: #6B4F1D;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .col-span-2 {
+      grid-column: span 2;
+    }
+    .col-span-3 {
+      grid-column: span 3;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+    .field label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gov-ink);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .req {
+      color: var(--gov-error);
+      font-weight: 700;
+    }
+    .field-hint {
+      font-size: 12px;
+      color: var(--gov-ink-muted);
+    }
+    .field-error-msg {
+      font-size: 12px;
+      color: var(--gov-error);
+      font-weight: 500;
+      display: none;
+    }
+    .field.has-error .field-error-msg {
+      display: block;
+    }
+    .field.has-error input,
+    .field.has-error select,
+    .field.has-error textarea {
+      border-color: var(--gov-error);
+      background-color: #FFFBFB;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="number"],
+    input[type="date"],
+    input[type="url"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--gov-ink);
+      background-color: #FFFFFF;
+      border: 1px solid var(--gov-border-strong);
+      border-radius: var(--radius-sm);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--gov-navy);
+      box-shadow: 0 0 0 3px rgba(19, 41, 75, 0.12);
+    }
+    input.uppercase {
+      text-transform: uppercase;
+      font-family: var(--font-mono);
+      letter-spacing: 0.04em;
+    }
+
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 8px;
+    }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--gov-border);
+      border-radius: var(--radius-sm);
+      background: #FFFFFF;
+      font-size: 13px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .check-item:hover {
+      background: var(--gov-surface-subtle);
+      border-color: var(--gov-border-strong);
+    }
+    .check-item input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--gov-navy);
+      margin: 0;
+      flex-shrink: 0;
+    }
+
+    .conditional-panel {
+      background: #F8FAFC;
+      border: 1px solid var(--gov-border);
+      border-left: 3px solid var(--gov-navy);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-top: 14px;
+    }
+    .conditional-panel.gold-accent {
+      border-left-color: var(--gov-gold);
+    }
+    .conditional-panel h3 {
+      margin: 0 0 12px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gov-navy);
+    }
+    .hidden {
+      display: none !important;
+    }
+
+    .doc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .doc-item {
+      border: 1px solid var(--gov-border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      background: #FFFFFF;
+      transition: border-color 0.15s;
+    }
+    .doc-item.uploaded {
+      border-color: var(--gov-success-border);
+      background: #FAFEFB;
+    }
+    .doc-item.has-error {
+      border-color: var(--gov-error);
+      background: #FFFBFB;
+    }
+    .doc-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .doc-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gov-ink);
+      margin: 0 0 3px;
+    }
+    .doc-desc {
+      font-size: 12.5px;
+      color: var(--gov-ink-secondary);
+      margin: 0;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge-required {
+      background: #EEF2F6;
+      color: var(--gov-navy);
+      border: 1px solid var(--gov-border);
+    }
+    .badge-optional {
+      background: #F8FAFC;
+      color: var(--gov-ink-muted);
+      border: 1px solid var(--gov-border);
+    }
+    .badge-success {
+      background: var(--gov-success-bg);
+      color: var(--gov-success);
+      border: 1px solid var(--gov-success-border);
+    }
+    .badge-warning {
+      background: var(--gov-warning-bg);
+      color: var(--gov-warning);
+      border: 1px solid var(--gov-warning-border);
+    }
+
+    .dropzone {
+      border: 1.5px dashed var(--gov-border-strong);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      text-align: center;
+      background: var(--gov-surface-subtle);
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s;
+    }
+    .dropzone:hover,
+    .dropzone.dragover {
+      border-color: var(--gov-navy);
+      background: #EEF3FA;
+    }
+    .dropzone input[type="file"] {
+      display: none;
+    }
+    .dropzone-text {
+      font-size: 13px;
+      color: var(--gov-ink-secondary);
+    }
+    .dropzone-text strong {
+      color: var(--gov-navy);
+      text-decoration: underline;
+    }
+    .dropzone-meta {
+      font-size: 11.5px;
+      color: var(--gov-ink-muted);
+      margin-top: 3px;
+    }
+
+    .file-preview {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--gov-success-bg);
+      border: 1px solid var(--gov-success-border);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+    }
+    .file-preview-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .file-name {
+      font-weight: 600;
+      color: var(--gov-ink);
+      word-break: break-all;
+    }
+    .file-size {
+      font-size: 12px;
+      color: var(--gov-ink-secondary);
+      white-space: nowrap;
+    }
+
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 18px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+      text-decoration: none;
+    }
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background-color: var(--gov-navy);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--gov-navy-light);
+    }
+    .btn-success {
+      background-color: var(--gov-success);
+      color: #FFFFFF;
+    }
+    .btn-success:hover:not(:disabled) {
+      background-color: #0F5434;
+    }
+    .btn-secondary {
+      background-color: #FFFFFF;
+      color: var(--gov-navy);
+      border-color: var(--gov-border-strong);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--gov-surface-subtle);
+      border-color: var(--gov-navy);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--gov-ink-secondary);
+      padding: 6px 10px;
+      font-size: 13px;
+    }
+    .btn-ghost:hover:not(:disabled) {
+      color: var(--gov-error);
+      background: var(--gov-error-bg);
+    }
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 12.5px;
+    }
+
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .info-box {
+      background: var(--gov-surface);
+      border: 1px solid var(--gov-border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .info-box h3 {
+      margin: 0 0 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gov-navy);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #E5EAF0;
+    }
+    .info-box p, .info-box li {
+      font-size: 13px;
+      color: var(--gov-ink-secondary);
+    }
+    .info-box ul {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .progress-bar-wrap {
+      height: 8px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0 6px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--gov-navy);
+      width: 25%;
+      transition: width 0.25s ease;
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--gov-ink-secondary);
+      font-weight: 600;
+    }
+
+    .alert {
+      padding: 12px 15px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 18px;
+      border: 1px solid transparent;
+    }
+    .alert-info {
+      background: #EEF4FA;
+      border-color: #C2D6EC;
+      color: #16355E;
+    }
+    .alert-error {
+      background: var(--gov-error-bg);
+      border-color: var(--gov-error-border);
+      color: var(--gov-error);
+    }
+    .alert-success {
+      background: var(--gov-success-bg);
+      border-color: var(--gov-success-border);
+      color: var(--gov-success);
+    }
+
+    .summary-block {
+      border: 1px solid var(--gov-border);
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+    .summary-block-header {
+      background: var(--gov-surface-subtle);
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--gov-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .summary-block-header h3 {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--gov-navy);
+    }
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    .summary-table tr {
+      border-bottom: 1px solid #EEF2F6;
+    }
+    .summary-table tr:last-child {
+      border-bottom: none;
+    }
+    .summary-table th {
+      width: 36%;
+      text-align: left;
+      padding: 9px 16px;
+      color: var(--gov-ink-secondary);
+      font-weight: 600;
+      vertical-align: top;
+      background: #FCFDFE;
+    }
+    .summary-table td {
+      padding: 9px 16px;
+      color: var(--gov-ink);
+      word-break: break-word;
+    }
+
+    .receipt-box {
+      border: 2px solid var(--gov-navy);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      background: #FFFFFF;
+    }
+    .receipt-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 2px solid var(--gov-gold);
+      margin-bottom: 20px;
+    }
+    .receipt-folio {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--gov-navy);
+      background: #EEF3FA;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #C2D6EC;
+    }
+    .receipt-seal {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      margin-top: 20px;
+      padding: 14px;
+      background: var(--gov-surface-subtle);
+      border: 1px solid var(--gov-border);
+      border-radius: var(--radius-sm);
+    }
+    .seal-hash {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--gov-ink-secondary);
+      word-break: break-all;
+      line-height: 1.5;
+    }
+
+    .lookup-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .lookup-bar input {
+      flex: 1;
+      min-width: 220px;
+    }
+    .data-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--gov-border);
+      border-radius: var(--radius-md);
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      background: #FFFFFF;
+    }
+    .data-table th {
+      text-align: left;
+      padding: 11px 14px;
+      background: var(--gov-surface-subtle);
+      color: var(--gov-navy);
+      font-weight: 700;
+      border-bottom: 1px solid var(--gov-border);
+      white-space: nowrap;
+    }
+    .data-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid #EEF2F6;
+      color: var(--gov-ink);
+      vertical-align: middle;
+    }
+    .data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .legal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .site-footer {
+      background-color: var(--gov-navy-dark);
+      color: #CBD5E1;
+      border-top: 3px solid var(--gov-gold);
+      margin-top: 48px;
+      font-size: 13px;
+    }
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 24px;
+    }
+    .footer-title {
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 14px;
+      margin: 0 0 8px;
+    }
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 14px 20px;
+      text-align: center;
+      font-size: 12px;
+      color: #94A3B8;
+    }
+
+    @media (max-width: 900px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .stepper {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .modality-grid {
+        grid-template-columns: 1fr;
+      }
+      .legal-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-inner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .form-grid,
+      .form-grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .col-span-2,
+      .col-span-3 {
+        grid-column: span 1;
+      }
+      .stepper {
+        grid-template-columns: 1fr;
+      }
+      .card-body {
+        padding: 18px;
+      }
+      .summary-table th,
+      .summary-table td {
+        display: block;
+        width: 100%;
+        padding: 6px 14px;
+      }
+      .summary-table th {
+        padding-bottom: 2px;
+      }
+      .summary-table td {
+        padding-top: 2px;
+        padding-bottom: 10px;
+      }
+    }
+
+    @media print {
+      .gov-ribbon, .site-header, .page-banner, .stepper-card, .sidebar, .site-footer, .no-print {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF;
+      }
+      .main-container {
+        margin: 0;
+        padding: 0;
+        max-width: 100%;
+      }
+      .workspace-grid {
+        display: block;
+      }
+      .card {
+        border: none;
+        box-shadow: none;
+      }
+      .receipt-box {
+        border: 2px solid #000;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Top Official Government Ribbon -->
+  <div class="gov-ribbon">
+    <div class="gov-ribbon-inner">
+      <div class="gov-ribbon-left">
+        <span class="gov-ribbon-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"/>
+          </svg>
+          Portal Oficial de Gobierno
+        </span>
+        <span>·</span>
+        <span>Secretaría de Turismo y Desarrollo Económico</span>
+      </div>
+      <div class="gov-ribbon-right">
+        <span>Trámite gratuito</span>
+        <span>Atención: 800-887-4766</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Institutional Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F6E6C6" stroke-width="1.75">
+            <path d="M3 21h18"/>
+            <path d="M5 21V7l7-4 7 4v14"/>
+            <path d="M9 21v-6h6v6"/>
+            <path d="M9 10h.01M15 10h.01M12 10h.01"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-text-eyebrow">Dirección General de Regulación Turística</div>
+          <p class="brand-title">SIRHAT · Padrón de Alojamiento Turístico</p>
+          <p class="brand-subtitle">Sistema Institucional de Registro para Hotelería y Plataformas Digitales</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <button type="button" class="nav-btn active" data-view="view-registro" id="nav-registro">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+          Nuevo Registro
+        </button>
+        <button type="button" class="nav-btn" data-view="view-consulta" id="nav-consulta">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          Consultar Folio
+        </button>
+        <button type="button" class="nav-btn" data-view="view-requisitos" id="nav-requisitos">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          Requisitos Fiscales
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Page Banner -->
+  <section class="page-banner">
+    <div class="page-banner-inner">
+      <div>
+        <div class="breadcrumb">Inicio &nbsp;/&nbsp; Trámites y Servicios &nbsp;/&nbsp; <span>Registro Nacional de Alojamiento</span></div>
+        <h1>Registro de Empresas Hoteleras y Anfitriones de Alojamiento</h1>
+        <p>Inscripción obligatoria al Padrón Oficial de Prestadores de Servicios de Hospedaje para hoteles tradicionales, posadas, hostales y viviendas temporales ofertadas en plataformas digitales (Airbnb, Booking, Vrbo y similares).</p>
+      </div>
+      <div class="banner-meta">
+        <strong>Ejercicio Fiscal Vigente</strong>
+        Clave de Trámite: SECTUR-RNTA-04<br />
+        Resolución: Inmediata con Acuse Digital
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main id="main-content" class="main-container">
+
+    <!-- ==================== VIEW 1: NUEVO REGISTRO ==================== -->
+    <section id="view-registro" class="view-section active" aria-label="Formulario de registro">
+      <div class="stepper-card" id="stepper-container">
+        <ol class="stepper" role="tablist">
+          <li class="step-item active" data-step="1" id="stepper-1">
+            <span class="step-num">1</span>
+            <div class="step-info">
+              <span class="step-label">Paso 1 de 4</span>
+              <span class="step-title">Establecimiento</span>
+            </div>
+          </li>
+          <li class="step-item" data-step="2" id="stepper-2">
+            <span class="step-num">2</span>
+            <div class="step-info">
+              <span class="step-label">Paso 2 de 4</span>
+              <span class="step-title">Información Fiscal</span>
+            </div>
+          </li>
+          <li class="step-item" data-step="3" id="stepper-3">
+            <span class="step-num">3</span>
+            <div class="step-info">
+              <span class="step-label">Paso 3 de 4</span>
+              <span class="step-title">Documentación</span>
+            </div>
+          </li>
+          <li class="step-item" data-step="4" id="stepper-4">
+            <span class="step-num">4</span>
+            <div class="step-info">
+              <span class="step-label">Paso 4 de 4</span>
+              <span class="step-title">Revisión y Acuse</span>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="workspace-grid">
+        <div>
+          <form id="registro-form" novalidate>
+            <div class="card" id="form-card">
+              <div id="step-error-alert" class="alert alert-error hidden" style="margin: 20px 24px 0;" role="alert">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0; margin-top:2px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <div id="step-error-text">Por favor verifique los campos marcados en rojo antes de continuar.</div>
+              </div>
+
+              <!-- ========== PASO 1: ESTABLECIMIENTO ========== -->
+              <div class="form-step active" id="step-1">
+                <div class="card-header">
+                  <div>
+                    <h2>1. Modalidad y Datos del Establecimiento</h2>
+                    <p>Seleccione el esquema bajo el cual ofrece servicios de hospedaje y capture la ubicación del inmueble.</p>
+                  </div>
+                  <span class="badge badge-required">Campos con * obligatorios</span>
+                </div>
+
+                <div class="card-body">
+                  <div class="form-section">
+                    <h3 class="form-section-title">Modalidad de Operación <span class="req">*</span></h3>
+                    <p class="form-section-desc">El formulario ajustará automáticamente los requisitos operativos y fiscales según la modalidad seleccionada.</p>
+
+                    <div class="modality-grid" role="radiogroup" aria-label="Modalidad de operación">
+                      <label class="modality-option selected" id="mod-card-hotel">
+                        <input type="radio" name="modalidad" value="hotel" checked />
+                        <div class="modality-header">
+                          <span class="modality-title">Hotelería Tradicional</span>
+                          <span class="modality-radio-dot"></span>
+                        </div>
+                        <span class="modality-desc">Hoteles, resorts, moteles, posadas, hostales, haciendas y cabañas turísticas.</span>
+                        <span class="modality-tag">Licencia comercial</span>
+                      </label>
+
+                      <label class="modality-option" id="mod-card-plataforma">
+                        <input type="radio" name="modalidad" value="plataforma" />
+                        <div class="modality-header">
+                          <span class="modality-title">Alojamiento Digital (Airbnb)</span>
+                          <span class="modality-radio-dot"></span>
+                        </div>
+                        <span class="modality-desc">Casas, departamentos o habitaciones anunciadas en Airbnb, Booking, Vrbo o similares.</span>
+                        <span class="modality-tag">Estancia temporal</span>
+                      </label>
+
+                      <label class="modality-option" id="mod-card-mixto">
+                        <input type="radio" name="modalidad" value="mixto" />
+                        <div class="modality-header">
+                          <span class="modality-title">Operador Mixto / Gestora</span>
+                          <span class="modality-radio-dot"></span>
+                        </div>
+                        <span class="modality-desc">Empresas que operan establecimientos hoteleros y administran propiedades en plataformas.</span>
+                        <span class="modality-tag">Multi-inmueble</span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="form-section">
+                    <h3 class="form-section-title">Datos Generales del Alojamiento</h3>
+                    <p class="form-section-desc">Denominación con la que se identifica el establecimiento o anuncio ante el público.</p>
+
+                    <div class="form-grid">
+                      <div class="field col-span-2">
+                        <label for="nombreComercial">Nombre Comercial o Título del Alojamiento <span class="req">*</span></label>
+                        <input type="text" id="nombreComercial" name="nombreComercial" placeholder="Ej. Hotel Gran Mirador / Loft Centro Histórico" required />
+                        <span class="field-error-msg">Ingrese el nombre comercial del establecimiento o inmueble.</span>
+                      </div>
+
+                      <div class="field">
+                        <label for="fechaInicio">Fecha de Inicio de Operaciones <span class="req">*</span></label>
+                        <input type="date" id="fechaInicio" name="fechaInicio" required />
+                        <span class="field-error-msg">Seleccione la fecha de inicio de operaciones.</span>
+                      </div>
+
+                      <div class="field">
+                        <label for="telefonoContacto">Teléfono de Contacto <span class="req">*</span></label>
+                        <input type="tel" id="telefonoContacto" name="telefonoContacto" placeholder="Ej. +52 55 1234 5678" required />
+                        <span class="field-error-msg">Ingrese un número telefónico de contacto válido.</span>
+                      </div>
+
+                      <div class="field col-span-2">
+                        <label for="correoContacto">Correo Electrónico Oficial para Notificaciones <span class="req">*</span></label>
+                        <input type="email" id="correoContacto" name="correoContacto" placeholder="administracion@establecimiento.com" required />
+                        <span class="field-hint">A este correo se enviará el acuse digital y posibles requerimientos de la autoridad.</span>
+                        <span class="field-error-msg">Ingrese un correo electrónico válido.</span>
+                      </div>
+                    </div>
+
+                    <div class="conditional-panel" id="panel-hotel">
+                      <h3>Características de Establecimiento Hotelero</h3>
+                      <div class="form-grid-3">
+                        <div class="field">
+                          <label for="subcategoriaHotel">Categoría del Establecimiento <span class="req">*</span></label>
+                          <select id="subcategoriaHotel" name="subcategoriaHotel">
+                            <option value="">Seleccione...</option>
+                            <option value="Hotel">Hotel</option>
+                            <option value="Hotel Boutique">Hotel Boutique</option>
+                            <option value="Resort">Resort / Todo Incluido</option>
+                            <option value="Hostal">Hostal / Albergue</option>
+                            <option value="Posada">Posada / Casa Rural</option>
+                            <option value="Motel">Motel</option>
+                            <option value="Cabañas">Conjunto de Cabañas</option>
+                          </select>
+                          <span class="field-error-msg">Seleccione la categoría.</span>
+                        </div>
+
+                        <div class="field">
+                          <label for="clasificacionEstrellas">Clasificación Oficial</label>
+                          <select id="clasificacionEstrellas" name="clasificacionEstrellas">
+                            <option value="Sin clasificación">En proceso / Sin clasificación</option>
+                            <option value="1 Estrella">1 Estrella</option>
+                            <option value="2 Estrellas">2 Estrellas</option>
+                            <option value="3 Estrellas">3 Estrellas</option>
+                            <option value="4 Estrellas">4 Estrellas</option>
+                            <option value="5 Estrellas">5 Estrellas</option>
+                            <option value="Gran Turismo">Gran Turismo / Categoría Especial</option>
+                          </select>
+                        </div>
+
+                        <div class="field">
+                          <label for="numHabitaciones">Total de Habitaciones <span class="req">*</span></label>
+                          <input type="number" id="numHabitaciones" name="numHabitaciones" min="1" max="5000" placeholder="Ej. 42" />
+                          <span class="field-error-msg">Indique el número de habitaciones.</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="conditional-panel gold-accent hidden" id="panel-plataforma">
+                      <h3>Detalles de Alojamiento en Plataformas Digitales (Tipo Airbnb)</h3>
+                      <div class="form-grid">
+                        <div class="field col-span-2">
+                          <label>Plataformas donde se comercializa el alojamiento <span class="req">*</span></label>
+                          <div class="checkbox-grid" id="plataformas-group">
+                            <label class="check-item"><input type="checkbox" name="plataformas" value="Airbnb" /> Airbnb</label>
+                            <label class="check-item"><input type="checkbox" name="plataformas" value="Booking.com" /> Booking.com</label>
+                            <label class="check-item"><input type="checkbox" name="plataformas" value="Vrbo / HomeAway" /> Vrbo / HomeAway</label>
+                            <label class="check-item"><input type="checkbox" name="plataformas" value="Expedia" /> Expedia</label>
+                            <label class="check-item"><input type="checkbox" name="plataformas" value="Sitio propio / Directo" /> Sitio propio / Directo</label>
+                          </div>
+                          <span class="field-error-msg" id="plataformas-error">Seleccione al menos una plataforma digital.</span>
+                        </div>
+
+                        <div class="field">
+                          <label for="tipoInmueble">Tipo de Inmueble <span class="req">*</span></label>
+                          <select id="tipoInmueble" name="tipoInmueble">
+                            <option value="">Seleccione...</option>
+                            <option value="Departamento completo">Departamento completo</option>
+                            <option value="Casa completa">Casa completa</option>
+                            <option value="Habitación privada">Habitación privada en vivienda</option>
+                            <option value="Loft / Estudio">Loft / Estudio</option>
+                            <option value="Villa / Cabaña">Villa / Cabaña independiente</option>
+                          </select>
+                          <span class="field-error-msg">Seleccione el tipo de inmueble.</span>
+                        </div>
+
+                        <div class="field">
+                          <label for="numUnidades">Unidades / Propiedades Registradas <span class="req">*</span></label>
+                          <input type="number" id="numUnidades" name="numUnidades" min="1" max="500" value="1" />
+                          <span class="field-error-msg">Indique al menos 1 unidad.</span>
+                        </div>
+
+                        <div class="field">
+                          <label for="regimenCondominio">Régimen del Inmueble</label>
+                          <select id="regimenCondominio" name="regimenCondominio">
+                            <option value="Propiedad independiente">Propiedad independiente</option>
+                            <option value="Condominio con autorización">Condominio con autorización de asamblea</option>
+                            <option value="Inmueble arrendado con permiso">Inmueble arrendado con autorización escrita</option>
+                          </select>
+                        </div>
+
+                        <div class="field">
+                          <label for="urlAnuncio">Enlace o ID del Anuncio Principal (Opcional)</label>
+                          <input type="url" id="urlAnuncio" name="urlAnuncio" placeholder="https://www.airbnb.com/rooms/..." />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="form-grid" style="margin-top: 16px;">
+                      <div class="field">
+                        <label for="capacidadHuespedes">Capacidad Máxima de Huéspedes <span class="req">*</span></label>
+                        <input type="number" id="capacidadHuespedes" name="capacidadHuespedes" min="1" max="20000" placeholder="Ej. 80" required />
+                        <span class="field-error-msg">Ingrese la capacidad máxima de huéspedes.</span>
+                      </div>
+                      <div class="field">
+                        <label for="numEmpleados">Personal Directo Empleado</label>
+                        <input type="number" id="numEmpleados" name="numEmpleados" min="0" max="10000" placeholder="Ej. 12 (0 si es auto-gestionado)" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="form-section">
+                    <h3 class="form-section-title">Ubicación del Establecimiento o Inmueble</h3>
+                    <p class="form-section-desc">Domicilio físico donde se presta el servicio de alojamiento.</p>
+
+                    <div class="form-grid-3">
+                      <div class="field col-span-2">
+                        <label for="calle">Calle y Número Exterior / Interior <span class="req">*</span></label>
+                        <input type="text" id="calle" name="calle" placeholder="Av. Reforma No. 245, Int. 4B" required />
+                        <span class="field-error-msg">Ingrese la calle y número.</span>
+                      </div>
+
+                      <div class="field">
+                        <label for="codigoPostal">Código Postal <span class="req">*</span></label>
+                        <input type="text" id="codigoPostal" name="codigoPostal" maxlength="10" placeholder="Ej. 06500" required />
+                        <span class="field-error-msg">Ingrese el código postal.</span>
+                      </div>
+
+                      <div class="field">
+                        <label for="colonia">Colonia / Localidad <span class="req">*</span></label>
+                        <input type="text" id="colonia" name="colonia" placeholder="Ej. Juárez" required />
+                        <span class="field-error-msg">Ingrese la colonia o localidad.</span>
+                      </div>
+
+                      <div class="field">
+                        <label for="municipio">Municipio / Alcaldía <span class="req">*</span></label>
+                        <input type="text" id="municipio" name="municipio" placeholder="Ej. Cuauhtémoc" required />
+                        <span class="field-error-msg">Ingrese el municipio o alcaldía.</span>
+                      </div>
+
+                      <div class="field">
+                        <label for="estado">Entidad Federativa / Provincia <span class="req">*</span></label>
+                        <input type="text" id="estado" name="estado" placeholder="Ej. Ciudad de México" required />
+                        <span class="field-error-msg">Ingrese la entidad o provincia.</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ========== PASO 2: INFORMACIÓN FISCAL ========== -->
+              <div class="form-step" id="step-2">
+                <div class="card-header">
+                  <div>
+                    <h2>2. Información Fiscal y Tributaria</h2>
+                    <p>Capture los datos del contribuyente titular de la operación turística conforme a su registro fiscal vigente.</p>
+                  </div>
+                  <span class="badge badge-required">Validación Tributaria</span>
+                </div>
+
+                <div class="card-body">
+                  <div class="alert alert-info">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0; margin-top:2px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                    <div>La información fiscal registrada será cotejada con la documentación adjunta en el siguiente paso. En el caso de anfitriones en plataformas digitales, verifique si la plataforma realiza retenciones directas del Impuesto sobre Hospedaje.</div>
+                  </div>
+
+                  <div class="form-section">
+                    <h3 class="form-section-title">Identificación del Contribuyente</h3>
+                    <p class="form-section-desc">Indique si tributa como persona física (anfitrión individual) o persona moral (sociedad mercantil).</p>
+
+                    <div class="form-grid">
+                      <div class="field">
+                        <label for="tipoPersona">Tipo de Contribuyente <span class="req">*</span></label>
+                        <select id="tipoPersona" name="tipoPersona" required>
+                          <option value="fisica">Persona Física (Propietario / Anfitrión)</option>
+                          <option value="moral">Persona Moral / Jurídica (Empresa / Sociedad)</option>
+                        </select>
+                      </div>
+
+                      <div class="field">
+                        <label for="idFiscal">Clave de Registro Fiscal (RFC / NIF / RUC) <span class="req">*</span></label>
+                        <input type="text" id="idFiscal" name="idFiscal" class="uppercase" maxlength="18" placeholder="Ej. HGM210415AB9" required />
+                        <span class="field-hint">Sin espacios ni guiones (entre 9 y 15 caracteres alfanuméricos).</span>
+                        <span class="field-error-msg">Ingrese una clave fiscal válida (mínimo 9 caracteres alfanuméricos).</span>
+                      </div>
+
+                      <div class="field col-span-2">
+                        <label for="razonSocial" id="label-razonSocial">Nombre Completo del Contribuyente <span class="req">*</span></label>
+                        <input type="text" id="razonSocial" name="razonSocial" placeholder="Tal como aparece en su Constancia de Situación Fiscal" required />
+                        <span class="field-error-msg">Ingrese el nombre o razón social del contribuyente.</span>
+                      </div>
+
+                      <div class="field col-span-2">
+                        <label for="regimenFiscal">Régimen Fiscal Vigente <span class="req">*</span></label>
+                        <select id="regimenFiscal" name="regimenFiscal" required>
+                          <option value="">Seleccione su régimen fiscal...</option>
+                          <option value="Régimen de Plataformas Tecnológicas">Actividades Empresariales con ingresos a través de Plataformas Tecnológicas</option>
+                          <option value="Régimen Simplificado de Confianza (RESICO)">Régimen Simplificado de Confianza (RESICO)</option>
+                          <option value="Personas Físicas con Actividades Empresariales y Profesionales">Personas Físicas con Actividades Empresariales y Profesionales</option>
+                          <option value="Arrendamiento de Inmuebles">Arrendamiento de Inmuebles</option>
+                          <option value="General de Ley Personas Morales">General de Ley Personas Morales</option>
+                          <option value="Sociedad por Acciones Simplificada (SAS)">Sociedad por Acciones Simplificada (SAS)</option>
+                        </select>
+                        <span class="field-error-msg">Seleccione un régimen fiscal.</span>
+                      </div>
+                    </div>
+
+                    <div class="conditional-panel hidden" id="panel-representante">
+                      <h3>Datos del Representante Legal</h3>
+                      <div class="form-grid">
+                        <div class="field">
+                          <label for="repNombre">Nombre Completo del Representante Legal <span class="req">*</span></label>
+                          <input type="text" id="repNombre" name="repNombre" placeholder="Nombre(s) y Apellidos" />
+                          <span class="field-error-msg">Ingrese el nombre del representante legal.</span>
+                        </div>
+                        <div class="field">
+                          <label for="repIdentificacion">Número de Identificación Oficial / CURP / DNI <span class="req">*</span></label>
+                          <input type="text" id="repIdentificacion" name="repIdentificacion" class="uppercase" placeholder="Ej. CURP o Folio INE" />
+                          <span class="field-error-msg">Ingrese la identificación del representante legal.</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="form-section">
+                    <h3 class="form-section-title">Domicilio Fiscal</h3>
+                    <label class="check-item" style="margin-bottom: 14px; max-width: 440px;">
+                      <input type="checkbox" id="mismoDomicilio" name="mismoDomicilio" checked />
+                      El domicilio fiscal es el mismo que la ubicación del establecimiento
+                    </label>
+
+                    <div id="domicilio-fiscal-fields" class="form-grid hidden">
+                      <div class="field col-span-2">
+                        <label for="fiscalDireccion">Dirección Fiscal Completa <span class="req">*</span></label>
+                        <input type="text" id="fiscalDireccion" name="fiscalDireccion" placeholder="Calle, número, colonia, municipio, entidad y C.P." />
+                        <span class="field-error-msg">Ingrese el domicilio fiscal completo.</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="form-section">
+                    <h3 class="form-section-title">Obligaciones de Impuesto sobre Hospedaje (ISH) y Facturación</h3>
+                    <p class="form-section-desc">Información sobre cumplimiento tributario local y emisión de comprobantes fiscales.</p>
+
+                    <div class="form-grid">
+                      <div class="field">
+                        <label for="estatusISH">Estatus ante Impuesto sobre Hospedaje <span class="req">*</span></label>
+                        <select id="estatusISH" name="estatusISH" required>
+                          <option value="">Seleccione una opción...</option>
+                          <option value="Inscrito con padrón estatal vigente">Inscrito con padrón estatal/municipal vigente</option>
+                          <option value="Retención directa por plataforma digital">Retención y entero directo por plataforma digital (Airbnb/Booking)</option>
+                          <option value="En trámite de inscripción">En trámite de inscripción ante Tesorería</option>
+                        </select>
+                        <span class="field-error-msg">Seleccione su situación ante el Impuesto sobre Hospedaje.</span>
+                      </div>
+
+                      <div class="field">
+                        <label for="folioISH">Número de Cuenta / Padrón ISH (Si aplica)</label>
+                        <input type="text" id="folioISH" name="folioISH" class="uppercase" placeholder="Ej. ISH-2026-00912" />
+                      </div>
+
+                      <div class="field">
+                        <label for="emiteFactura">¿Emite Factura Electrónica a Huéspedes? <span class="req">*</span></label>
+                        <select id="emiteFactura" name="emiteFactura" required>
+                          <option value="Sí, directamente">Sí, emitimos factura electrónica directa</option>
+                          <option value="Sí, a través de plataforma">Sí, mediante facturación integrada de plataforma</option>
+                          <option value="En proceso de habilitación">En proceso de habilitación</option>
+                        </select>
+                      </div>
+
+                      <div class="field">
+                        <label for="ingresosEstimados">Rango de Capacidad Operativa Anual</label>
+                        <select id="ingresosEstimados" name="ingresosEstimados">
+                          <option value="Micro (1 a 5 unidades / habitaciones)">Micro (1 a 5 unidades / habitaciones)</option>
+                          <option value="Pequeña (6 a 25 habitaciones)">Pequeña (6 a 25 habitaciones)</option>
+                          <option value="Mediana (26 a 100 habitaciones)">Mediana (26 a 100 habitaciones)</option>
+                          <option value="Grande (Más de 100 habitaciones)">Grande (Más de 100 habitaciones)</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ========== PASO 3: CARGA DE DOCUMENTOS ========== -->
+              <div class="form-step" id="step-3">
+                <div class="card-header">
+                  <div>
+                    <h2>3. Carga de Documentación Fiscal y Legal</h2>
+                    <p>Adjunte los documentos probatorios en formato PDF, JPG o PNG (máximo 5 MB por archivo).</p>
+                  </div>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-demo-docs">
+                    Cargar documentos de prueba (Demo)
+                  </button>
+                </div>
+
+                <div class="card-body">
+                  <div class="doc-list" id="doc-list-container">
+                    <div class="doc-item" data-doc-key="constanciaFiscal" id="doc-card-constanciaFiscal">
+                      <div class="doc-top">
+                        <div>
+                          <h3 class="doc-title">1. Constancia de Situación Fiscal / Registro Tributario <span class="req">*</span></h3>
+                          <p class="doc-desc">Documento expedido por la autoridad tributaria con fecha de emisión no mayor a 90 días.</p>
+                        </div>
+                        <span class="badge badge-required" id="badge-constanciaFiscal">Obligatorio</span>
+                      </div>
+                      <div class="dropzone" data-target="constanciaFiscal">
+                        <input type="file" id="file-constanciaFiscal" accept=".pdf,.jpg,.jpeg,.png" />
+                        <div class="dropzone-text">Arrastre el archivo aquí o <strong>seleccione desde su equipo</strong></div>
+                        <div class="dropzone-meta">Formatos aceptados: PDF, JPG, PNG · Tamaño máximo: 5 MB</div>
+                      </div>
+                      <div class="file-preview hidden" id="preview-constanciaFiscal"></div>
+                    </div>
+
+                    <div class="doc-item" data-doc-key="opinionCumplimiento" id="doc-card-opinionCumplimiento">
+                      <div class="doc-top">
+                        <div>
+                          <h3 class="doc-title">2. Opinión de Cumplimiento de Obligaciones Fiscales <span class="req">*</span></h3>
+                          <p class="doc-desc">Constancia de cumplimiento en sentido positivo vigente al mes en curso.</p>
+                        </div>
+                        <span class="badge badge-required" id="badge-opinionCumplimiento">Obligatorio</span>
+                      </div>
+                      <div class="dropzone" data-target="opinionCumplimiento">
+                        <input type="file" id="file-opinionCumplimiento" accept=".pdf,.jpg,.jpeg,.png" />
+                        <div class="dropzone-text">Arrastre el archivo aquí o <strong>seleccione desde su equipo</strong></div>
+                        <div class="dropzone-meta">Formatos aceptados: PDF, JPG, PNG · Tamaño máximo: 5 MB</div>
+                      </div>
+                      <div class="file-preview hidden" id="preview-opinionCumplimiento"></div>
+                    </div>
+
+                    <div class="doc-item" data-doc-key="identificacionOficial" id="doc-card-identificacionOficial">
+                      <div class="doc-top">
+                        <div>
+                          <h3 class="doc-title">3. Identificación Oficial Vigente <span class="req">*</span></h3>
+                          <p class="doc-desc">Del propietario, anfitrión titular o representante legal (Credencial oficial, Pasaporte o DNI).</p>
+                        </div>
+                        <span class="badge badge-required" id="badge-identificacionOficial">Obligatorio</span>
+                      </div>
+                      <div class="dropzone" data-target="identificacionOficial">
+                        <input type="file" id="file-identificacionOficial" accept=".pdf,.jpg,.jpeg,.png" />
+                        <div class="dropzone-text">Arrastre el archivo aquí o <strong>seleccione desde su equipo</strong></div>
+                        <div class="dropzone-meta">Formatos aceptados: PDF, JPG, PNG · Tamaño máximo: 5 MB</div>
+                      </div>
+                      <div class="file-preview hidden" id="preview-identificacionOficial"></div>
+                    </div>
+
+                    <div class="doc-item" data-doc-key="comprobanteDomicilio" id="doc-card-comprobanteDomicilio">
+                      <div class="doc-top">
+                        <div>
+                          <h3 class="doc-title">4. Comprobante de Domicilio del Establecimiento / Inmueble <span class="req">*</span></h3>
+                          <p class="doc-desc">Recibo de agua, energía eléctrica, telefonía fija o boleta predial vigente.</p>
+                        </div>
+                        <span class="badge badge-required" id="badge-comprobanteDomicilio">Obligatorio</span>
+                      </div>
+                      <div class="dropzone" data-target="comprobanteDomicilio">
+                        <input type="file" id="file-comprobanteDomicilio" accept=".pdf,.jpg,.jpeg,.png" />
+                        <div class="dropzone-text">Arrastre el archivo aquí o <strong>seleccione desde su equipo</strong></div>
+                        <div class="dropzone-meta">Formatos aceptados: PDF, JPG, PNG · Tamaño máximo: 5 MB</div>
+                      </div>
+                      <div class="file-preview hidden" id="preview-comprobanteDomicilio"></div>
+                    </div>
+
+                    <div class="doc-item" data-doc-key="acreditacionOperativa" id="doc-card-acreditacionOperativa">
+                      <div class="doc-top">
+                        <div>
+                          <h3 class="doc-title" id="doc5-title">5. Licencia de Funcionamiento Municipal y Dictamen de Protección Civil</h3>
+                          <p class="doc-desc" id="doc5-desc">Documento municipal vigente que autoriza el giro hotelero y las medidas de seguridad del inmueble.</p>
+                        </div>
+                        <span class="badge badge-optional" id="badge-acreditacionOperativa">Recomendado</span>
+                      </div>
+                      <div class="dropzone" data-target="acreditacionOperativa">
+                        <input type="file" id="file-acreditacionOperativa" accept=".pdf,.jpg,.jpeg,.png" />
+                        <div class="dropzone-text">Arrastre el archivo aquí o <strong>seleccione desde su equipo</strong></div>
+                        <div class="dropzone-meta">Formatos aceptados: PDF, JPG, PNG · Tamaño máximo: 5 MB</div>
+                      </div>
+                      <div class="file-preview hidden" id="preview-acreditacionOperativa"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ========== PASO 4: REVISIÓN Y ENVÍO ========== -->
+              <div class="form-step" id="step-4">
+                <div class="card-header">
+                  <div>
+                    <h2>4. Revisión Final y Declaración Bajo Protesta</h2>
+                    <p>Verifique que toda la información operativa y fiscal sea correcta antes de generar su folio oficial.</p>
+                  </div>
+                  <span class="badge badge-warning">Pendiente de envío</span>
+                </div>
+
+                <div class="card-body">
+                  <div id="review-summary-container"></div>
+
+                  <div class="form-section" style="margin-top: 20px;">
+                    <h3 class="form-section-title">Declaración Legal y Aviso de Privacidad</h3>
+                    <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 10px;">
+                      <label class="check-item" style="align-items: flex-start;">
+                        <input type="checkbox" id="declaraVerdad" style="margin-top: 3px;" />
+                        <span><strong>Manifiesto bajo protesta de decir verdad</strong> que los datos fiscales, operativos y documentos digitales proporcionados son verídicos y vigentes, asumiendo la responsabilidad administrativa en caso de falsedad.</span>
+                      </label>
+                      <label class="check-item" style="align-items: flex-start;">
+                        <input type="checkbox" id="aceptaPrivacidad" style="margin-top: 3px;" />
+                        <span>He leído y acepto el <strong>Aviso de Privacidad Integral</strong> de la Secretaría de Turismo para el tratamiento de datos personales y su verificación ante autoridades tributarias.</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ========== ACUSE OFICIAL (POST-ENVÍO) ========== -->
+              <div class="form-step" id="step-receipt">
+                <div class="card-body">
+                  <div class="alert alert-success no-print">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0; margin-top:2px;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    <div><strong>Registro completado exitosamente.</strong> Su solicitud ha sido inscrita en el Padrón Oficial y puede consultarse inmediatamente mediante el número de folio asignado.</div>
+                  </div>
+
+                  <div class="receipt-box" id="receipt-content"></div>
+
+                  <div class="no-print" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; justify-content: flex-end;">
+                    <button type="button" class="btn btn-secondary" id="btn-download-json">Descargar Expediente (JSON)</button>
+                    <button type="button" class="btn btn-primary" id="btn-print-receipt">Imprimir / Guardar Acuse PDF</button>
+                    <button type="button" class="btn btn-success" id="btn-new-registration">Registrar otro establecimiento</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Form Navigation Footer -->
+              <div class="card-footer" id="form-footer">
+                <div>
+                  <button type="button" class="btn btn-secondary hidden" id="btn-prev">← Paso Anterior</button>
+                </div>
+                <div style="display: flex; gap: 10px; align-items: center;">
+                  <button type="button" class="btn btn-ghost" id="btn-reset-draft">Limpiar borrador</button>
+                  <button type="button" class="btn btn-primary" id="btn-next">Guardar y Continuar →</button>
+                  <button type="submit" class="btn btn-success hidden" id="btn-submit">Enviar Registro Oficial</button>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Institutional Sidebar -->
+        <aside class="sidebar" id="form-sidebar">
+          <div class="info-box">
+            <h3>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              Avance del Trámite
+            </h3>
+            <div class="progress-meta">
+              <span id="sidebar-step-text">Paso 1 de 4</span>
+              <span id="sidebar-pct-text">25%</span>
+            </div>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar-fill" id="sidebar-progress-bar"></div>
+            </div>
+            <p style="margin: 10px 0 0; font-size: 12px; color: var(--gov-ink-muted);">
+              Su borrador se guarda automáticamente en este navegador para evitar pérdida de datos.
+            </p>
+          </div>
+
+          <div class="info-box">
+            <h3>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Criterios de Verificación
+            </h3>
+            <ul>
+              <li><strong>Hotelería:</strong> Se valida licencia comercial, capacidad instalada y situación fiscal activa.</li>
+              <li><strong>Plataformas tipo Airbnb:</strong> Se valida identidad fiscal del anfitrión, inmueble registrado y esquema de Impuesto sobre Hospedaje.</li>
+              <li><strong>Vigencia:</strong> El certificado de inscripción tiene validez anual renovable.</li>
+            </ul>
+          </div>
+
+          <div class="info-box" style="background: var(--gov-gold-light); border-color: #DEC89B;">
+            <h3 style="border-bottom-color: #DEC89B; color: #5C4318;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              Mesa de Ayuda Fiscal
+            </h3>
+            <p style="margin: 0 0 8px; color: #4A3715;">¿Dudas sobre su régimen tributario o la carga de constancias?</p>
+            <p style="margin: 0; font-size: 12.5px; color: #4A3715;">
+              <strong>Horario:</strong> Lunes a Viernes, 09:00 a 18:00 h.<br />
+              <strong>Correo:</strong> padron.turistico@gob.ejemplo
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: CONSULTAR FOLIO ==================== -->
+    <section id="view-consulta" class="view-section" aria-label="Consulta de trámites y padrón">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Consulta de Estatus y Padrón Registrado</h2>
+            <p>Busque por número de folio oficial, clave fiscal (RFC/NIF/RUC) o nombre del establecimiento.</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="lookup-bar">
+            <input type="text" id="lookup-input" placeholder="Ej. RNTA-2026-004821 o nombre del hotel / alojamiento..." />
+            <button type="button" class="btn btn-primary" id="btn-lookup-search">Buscar en Padrón</button>
+            <button type="button" class="btn btn-secondary" id="btn-lookup-clear">Ver Todos</button>
+          </div>
+
+          <div id="lookup-feedback" class="alert alert-info hidden"></div>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Folio Oficial</th>
+                  <th>Establecimiento / Inmueble</th>
+                  <th>Modalidad</th>
+                  <th>Clave Fiscal</th>
+                  <th>Fecha Registro</th>
+                  <th>Estatus</th>
+                  <th>Acción</th>
+                </tr>
+              </thead>
+              <tbody id="padron-tbody"></tbody>
+            </table>
+          </div>
+
+          <div id="lookup-detail-panel" class="hidden" style="margin-top: 22px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: REQUISITOS FISCALES ==================== -->
+    <section id="view-requisitos" class="view-section" aria-label="Requisitos fiscales y marco normativo">
+      <div class="legal-grid">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Hotelería Tradicional</h2>
+              <p>Hoteles, resorts, hostales, posadas y moteles</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 10px; color: var(--gov-ink-secondary); font-size: 14px;">
+              <li><strong>Constancia de Situación Fiscal vigente</strong> con actividad económica correspondiente a servicios de alojamiento temporal.</li>
+              <li><strong>Opinión de Cumplimiento Fiscal</strong> emitida en sentido positivo con antigüedad no mayor a 30 días.</li>
+              <li><strong>Padrón Estatal de Impuesto sobre Hospedaje (ISH)</strong> activo y al corriente.</li>
+              <li><strong>Licencia de Funcionamiento Municipal</strong> y Dictamen de Protección Civil vigente.</li>
+              <li><strong>Identificación del Representante Legal</strong> y Acta Constitutiva (en caso de Persona Moral).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Alojamiento Digital (Tipo Airbnb)</h2>
+              <p>Anfitriones particulares y gestores en Airbnb, Booking, Vrbo</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 10px; color: var(--gov-ink-secondary); font-size: 14px;">
+              <li><strong>Constancia de Situación Fiscal vigente</strong> (Régimen de Plataformas Tecnológicas, RESICO o Arrendamiento).</li>
+              <li><strong>Opinión de Cumplimiento Fiscal</strong> en sentido positivo.</li>
+              <li><strong>Identificación Oficial Vigente</strong> del propietario o anfitrión responsable del inmueble.</li>
+              <li><strong>Comprobante de Domicilio del Inmueble</strong> ofertado en la plataforma digital.</li>
+              <li><strong>Acreditación de Uso:</strong> Título de propiedad, contrato de arrendamiento con autorización de subarrendamiento o constancia de reglamento condominal.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 18px;">
+        <div class="card-header">
+          <div>
+            <h2>Marco Jurídico y Fundamento Legal</h2>
+            <p>Disposiciones generales aplicables al Registro Nacional de Turismo y Alojamiento</p>
+          </div>
+        </div>
+        <div class="card-body" style="font-size: 14px; color: var(--gov-ink-secondary);">
+          <p style="margin-top: 0;">La inscripción en el Padrón Oficial de Prestadores de Servicios de Alojamiento tiene por objeto fomentar la formalidad del sector turístico, garantizar la seguridad de los visitantes y asegurar la equidad tributaria entre la hotelería tradicional y las modalidades de estancia temporal mediadas por plataformas tecnológicas.</p>
+          <p style="margin-bottom: 0;">Una vez concluido el trámite, el folio asignado deberá exhibirse en un lugar visible del establecimiento o incorporarse en la descripción pública del anuncio dentro de las plataformas digitales en las que se comercialice el inmueble.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Institutional Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-title">Secretaría de Turismo · Dirección General de Regulación Turística</div>
+        <p style="margin: 0; line-height: 1.6; color: #94A3B8;">
+          Sistema Institucional de Registro de Hotelería y Alojamiento Turístico (SIRHAT). Todos los datos recabados están protegidos conforme a la Ley General de Protección de Datos Personales en Posesión de Sujetos Obligados.
+        </p>
+      </div>
+      <div>
+        <div class="footer-title">Enlaces Institucionales</div>
+        <div style="display: flex; flex-direction: column; gap: 6px; color: #94A3B8;">
+          <span>Aviso de Privacidad Integral</span>
+          <span>Transparencia y Datos Abiertos</span>
+          <span>Marco Normativo Turístico</span>
+        </div>
+      </div>
+      <div>
+        <div class="footer-title">Contacto Oficial</div>
+        <div style="display: flex; flex-direction: column; gap: 6px; color: #94A3B8;">
+          <span>Tel: 800-887-4766</span>
+          <span>padron.turistico@gob.ejemplo</span>
+          <span>Av. Institucional No. 100, Centro</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      Gobierno Nacional · Portal Institucional de Registro Turístico · Ejercicio Fiscal 2026
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbynWlErU75ave6iDtYMWA-viNrelUUr_0nbuE0NDEdvKZDN-HDEdFTet7DP0nLLYMl-/exec';
+
+      const STORAGE_PADRON_KEY = 'sirhat_padron_registros_v1';
+      const STORAGE_DRAFT_KEY = 'sirhat_borrador_actual_v1';
+
+      const SEED_RECORDS = [
+        {
+          folio: 'RNTA-2026-004821',
+          fechaRegistro: '2026-10-14 11:24',
+          estatus: 'Inscrito y Validado',
+          modalidad: 'hotel',
+          modalidadLabel: 'Hotelería Tradicional',
+          nombreComercial: 'Hotel Palacio del Parque',
+          subcategoriaHotel: 'Hotel Boutique',
+          clasificacionEstrellas: '4 Estrellas',
+          numHabitaciones: '38',
+          capacidadHuespedes: '92',
+          ubicacion: 'Av. Juárez No. 118, Col. Centro, Guadalajara, Jalisco, C.P. 44100',
+          correoContacto: 'direccion@palaciodelparque.ejemplo',
+          telefonoContacto: '+52 33 3614 2200',
+          tipoPersona: 'moral',
+          razonSocial: 'Operadora Hotelera del Parque S.A. de C.V.',
+          idFiscal: 'OHP180522K91',
+          regimenFiscal: 'General de Ley Personas Morales',
+          estatusISH: 'Inscrito con padrón estatal vigente',
+          folioISH: 'ISH-JAL-00841',
+          emiteFactura: 'Sí, directamente',
+          documentos: ['Constancia_Situacion_Fiscal.pdf', 'Opinion_Cumplimiento_Positiva.pdf', 'INE_Representante.pdf', 'Comprobante_Domicilio.pdf', 'Licencia_Municipal.pdf'],
+          selloDigital: '9F4A-71C2-88E0-4B19-D3A6-55F1-0E8B-2C47'
+        },
+        {
+          folio: 'RNTA-2026-005109',
+          fechaRegistro: '2026-11-03 16:45',
+          estatus: 'Inscrito y Validado',
+          modalidad: 'plataforma',
+          modalidadLabel: 'Alojamiento Digital (Airbnb)',
+          nombreComercial: 'Loft Terraza Roma Norte',
+          plataformas: ['Airbnb', 'Booking.com'],
+          tipoInmueble: 'Departamento completo',
+          numUnidades: '2',
+          capacidadHuespedes: '6',
+          ubicacion: 'Calle Orizaba No. 84, Int. 302, Col. Roma Norte, Cuauhtémoc, Ciudad de México, C.P. 06700',
+          correoContacto: 'anfitrion.roma@correo.ejemplo',
+          telefonoContacto: '+52 55 4890 1122',
+          tipoPersona: 'fisica',
+          razonSocial: 'María Fernanda López Mendoza',
+          idFiscal: 'LOMM890714H12',
+          regimenFiscal: 'Régimen de Plataformas Tecnológicas',
+          estatusISH: 'Retención directa por plataforma digital',
+          folioISH: 'No aplica (Retención plataforma)',
+          emiteFactura: 'Sí, a través de plataforma',
+          documentos: ['CSF_LopezMendoza.pdf', 'Opinion_Cumplimiento_Nov2026.pdf', 'Identificacion_Oficial.jpg', 'Recibo_CFE_Orizaba84.pdf'],
+          selloDigital: '3C8E-19A4-6D72-F015-B84C-92D0-7A3E-61F8'
+        }
+      ];
+
+      let currentStep = 1;
+      const uploadedDocs = {
+        constanciaFiscal: null,
+        opinionCumplimiento: null,
+        identificacionOficial: null,
+        comprobanteDomicilio: null,
+        acreditacionOperativa: null
+      };
+      let lastSubmittedRecord = null;
+      let cachedRemoteRecords = null;
+
+      const navBtns = document.querySelectorAll('.nav-btn');
+      const viewSections = document.querySelectorAll('.view-section');
+      const formSteps = document.querySelectorAll('.form-step');
+      const stepperItems = document.querySelectorAll('.step-item');
+      const formEl = document.getElementById('registro-form');
+      const btnPrev = document.getElementById('btn-prev');
+      const btnNext = document.getElementById('btn-next');
+      const btnSubmit = document.getElementById('btn-submit');
+      const btnResetDraft = document.getElementById('btn-reset-draft');
+      const formFooter = document.getElementById('form-footer');
+      const stepperContainer = document.getElementById('stepper-container');
+      const errorAlert = document.getElementById('step-error-alert');
+      const errorAlertText = document.getElementById('step-error-text');
+
+      function getLocalPadron() {
+        try {
+          const raw = localStorage.getItem(STORAGE_PADRON_KEY);
+          if (!raw) {
+            localStorage.setItem(STORAGE_PADRON_KEY, JSON.stringify(SEED_RECORDS));
+            return [...SEED_RECORDS];
+          }
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) && parsed.length ? parsed : [...SEED_RECORDS];
+        } catch (e) {
+          return [...SEED_RECORDS];
+        }
+      }
+
+      function saveRecordToLocalPadron(record) {
+        const cleanRec = { ...record };
+        delete cleanRec.archivos;
+        const list = getLocalPadron();
+        list.unshift(cleanRec);
+        try {
+          localStorage.setItem(STORAGE_PADRON_KEY, JSON.stringify(list));
+        } catch (e) {}
+      }
+
+      async function fetchPadronFromServer() {
+        try {
+          const res = await fetch(GAS_WEBAPP_URL, { method: 'GET' });
+          const data = await res.json();
+          if (data && data.ok && Array.isArray(data.records)) {
+            cachedRemoteRecords = data.records;
+            return data.records;
+          }
+        } catch (err) {
+          console.warn('No se pudo sincronizar el padrón remoto, usando respaldo local:', err);
+        }
+        return getLocalPadron();
+      }
+
+      navBtns.forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const targetId = btn.dataset.view;
+          navBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          viewSections.forEach(sec => {
+            sec.classList.toggle('active', sec.id === targetId);
+          });
+          if (targetId === 'view-consulta') {
+            padronTbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:24px; color:var(--gov-ink-muted);">Consultando registros en el padrón oficial...</td></tr>';
+            const records = await fetchPadronFromServer();
+            renderPadronTable(records);
+          }
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      function getSelectedModality() {
+        const checked = document.querySelector('input[name="modalidad"]:checked');
+        return checked ? checked.value : 'hotel';
+      }
+
+      function updateModalityUI() {
+        const mod = getSelectedModality();
+        document.querySelectorAll('.modality-option').forEach(card => {
+          const radio = card.querySelector('input[type="radio"]');
+          card.classList.toggle('selected', radio.checked);
+        });
+
+        const panelHotel = document.getElementById('panel-hotel');
+        const panelPlat = document.getElementById('panel-plataforma');
+
+        panelHotel.classList.toggle('hidden', mod === 'plataforma');
+        panelPlat.classList.toggle('hidden', mod === 'hotel');
+
+        const doc5Title = document.getElementById('doc5-title');
+        const doc5Desc = document.getElementById('doc5-desc');
+        if (mod === 'plataforma') {
+          doc5Title.textContent = '5. Acreditación de Propiedad o Autorización de Arrendamiento / Condominio';
+          doc5Desc.textContent = 'Escritura, contrato con permiso de alojamiento temporal o constancia de reglamento condominal.';
+        } else if (mod === 'mixto') {
+          doc5Title.textContent = '5. Licencia de Funcionamiento y Relación de Inmuebles Administrados';
+          doc5Desc.textContent = 'Licencia municipal vigente y listado o acreditación de propiedades en plataformas digitales.';
+        } else {
+          doc5Title.textContent = '5. Licencia de Funcionamiento Municipal y Dictamen de Protección Civil';
+          doc5Desc.textContent = 'Documento municipal vigente que autoriza el giro hotelero y las medidas de seguridad del inmueble.';
+        }
+      }
+
+      document.querySelectorAll('input[name="modalidad"]').forEach(radio => {
+        radio.addEventListener('change', () => {
+          updateModalityUI();
+          saveDraft();
+        });
+      });
+
+      const tipoPersonaEl = document.getElementById('tipoPersona');
+      function updateTipoPersonaUI() {
+        const isMoral = tipoPersonaEl.value === 'moral';
+        document.getElementById('panel-representante').classList.toggle('hidden', !isMoral);
+        document.getElementById('label-razonSocial').innerHTML = isMoral
+          ? 'Razón Social / Denominación de la Empresa <span class="req">*</span>'
+          : 'Nombre Completo del Contribuyente <span class="req">*</span>';
+      }
+      tipoPersonaEl.addEventListener('change', () => {
+        updateTipoPersonaUI();
+        saveDraft();
+      });
+
+      const mismoDomicilioEl = document.getElementById('mismoDomicilio');
+      function updateDomicilioFiscalUI() {
+        document.getElementById('domicilio-fiscal-fields').classList.toggle('hidden', mismoDomicilioEl.checked);
+      }
+      mismoDomicilioEl.addEventListener('change', () => {
+        updateDomicilioFiscalUI();
+        saveDraft();
+      });
+
+      function formatBytes(bytes) {
+        if (bytes < 1024) return bytes + ' B';
+        if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+        return (bytes / 1048576).toFixed(2) + ' MB';
+      }
+
+      function readFileAsBase64(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const result = String(reader.result || '');
+            const base64Data = result.includes(',') ? result.split(',')[1] : result;
+            resolve(base64Data);
+          };
+          reader.onerror = () => reject(new Error('Error al leer el archivo: ' + file.name));
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function setUploadedFile(docKey, fileObj) {
+        const card = document.getElementById('doc-card-' + docKey);
+        const dropzone = card.querySelector('.dropzone');
+        const preview = document.getElementById('preview-' + docKey);
+        const badge = document.getElementById('badge-' + docKey);
+
+        uploadedDocs[docKey] = fileObj;
+
+        if (fileObj) {
+          card.classList.add('uploaded');
+          card.classList.remove('has-error');
+          dropzone.classList.add('hidden');
+          preview.classList.remove('hidden');
+          preview.innerHTML = `
+            <div class="file-preview-info">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#146C43" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <span class="file-name">${escapeHtml(fileObj.name)}</span>
+              <span class="file-size">(${formatBytes(fileObj.size)})</span>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" data-remove-doc="${docKey}">Quitar archivo</button>
+          `;
+          badge.className = 'badge badge-success';
+          badge.textContent = 'Cargado';
+        } else {
+          card.classList.remove('uploaded');
+          dropzone.classList.remove('hidden');
+          preview.classList.add('hidden');
+          preview.innerHTML = '';
+          const isOptional = docKey === 'acreditacionOperativa';
+          badge.className = isOptional ? 'badge badge-optional' : 'badge badge-required';
+          badge.textContent = isOptional ? 'Recomendado' : 'Obligatorio';
+          const input = document.getElementById('file-' + docKey);
+          if (input) input.value = '';
+        }
+      }
+
+      async function handleFileSelection(docKey, file) {
+        if (!file) return;
+        const allowed = ['application/pdf', 'image/jpeg', 'image/png'];
+        const extOk = /\.(pdf|jpe?g|png)$/i.test(file.name);
+        if (!allowed.includes(file.type) && !extOk) {
+          showStepError('Formato no permitido en "' + file.name + '". Solo se aceptan archivos PDF, JPG o PNG.');
+          return;
+        }
+        if (file.size > 5 * 1024 * 1024) {
+          showStepError('El archivo "' + file.name + '" excede el tamaño máximo permitido de 5 MB.');
+          return;
+        }
+        hideStepError();
+        try {
+          const base64 = await readFileAsBase64(file);
+          setUploadedFile(docKey, {
+            name: file.name,
+            size: file.size,
+            type: file.type || 'application/pdf',
+            base64: base64
+          });
+        } catch (err) {
+          showStepError('No se pudo procesar el archivo "' + file.name + '". Intente seleccionarlo nuevamente.');
+        }
+      }
+
+      document.querySelectorAll('.dropzone').forEach(zone => {
+        const key = zone.dataset.target;
+        const input = document.getElementById('file-' + key);
+
+        zone.addEventListener('click', () => input.click());
+        input.addEventListener('change', e => {
+          if (e.target.files && e.target.files[0]) {
+            handleFileSelection(key, e.target.files[0]);
+          }
+        });
+        zone.addEventListener('dragover', e => {
+          e.preventDefault();
+          zone.classList.add('dragover');
+        });
+        zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
+        zone.addEventListener('drop', e => {
+          e.preventDefault();
+          zone.classList.remove('dragover');
+          if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+            handleFileSelection(key, e.dataTransfer.files[0]);
+          }
+        });
+      });
+
+      document.getElementById('doc-list-container').addEventListener('click', e => {
+        const removeBtn = e.target.closest('[data-remove-doc]');
+        if (removeBtn) {
+          setUploadedFile(removeBtn.dataset.removeDoc, null);
+        }
+      });
+
+      function createDemoPdfBase64(label) {
+        const minimalPdf = `%PDF-1.4\n1 0 obj<< /Type /Catalog /Pages 2 0 R >>endobj\n2 0 obj<< /Type /Pages /Kids [3 0 R] /Count 1 >>endobj\n3 0 obj<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 144] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>endobj\n4 0 obj<< /Length 68 >>stream\nBT /F1 12 Tf 20 80 Td (Documento Demo SIRHAT: ${label}) Tj ET\nendstream\nendobj\n5 0 obj<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>endobj\nxref\n0 6\n0000000000 65535 f \n0000000009 00000 n \n0000000058 00000 n \n0000000115 00000 n \n0000000229 00000 n \n0000000347 00000 n \ntrailer<< /Size 6 /Root 1 0 R >>\nstartxref\n417\n%%EOF`;
+        return btoa(minimalPdf);
+      }
+
+      document.getElementById('btn-demo-docs').addEventListener('click', () => {
+        const mod = getSelectedModality();
+        setUploadedFile('constanciaFiscal', {
+          name: 'Constancia_Situacion_Fiscal_2026.pdf',
+          size: 284120,
+          type: 'application/pdf',
+          base64: createDemoPdfBase64('Constancia Fiscal')
+        });
+        setUploadedFile('opinionCumplimiento', {
+          name: 'Opinion_Cumplimiento_Positiva_32D.pdf',
+          size: 196540,
+          type: 'application/pdf',
+          base64: createDemoPdfBase64('Opinion Cumplimiento')
+        });
+        setUploadedFile('identificacionOficial', {
+          name: 'Identificacion_Oficial_Vigente.pdf',
+          size: 412800,
+          type: 'application/pdf',
+          base64: createDemoPdfBase64('Identificacion Oficial')
+        });
+        setUploadedFile('comprobanteDomicilio', {
+          name: 'Comprobante_Domicilio_Inmueble.pdf',
+          size: 328910,
+          type: 'application/pdf',
+          base64: createDemoPdfBase64('Comprobante Domicilio')
+        });
+        setUploadedFile('acreditacionOperativa', {
+          name: mod === 'plataforma' ? 'Autorizacion_Inmueble_Alojamiento.pdf' : 'Licencia_Funcionamiento_Municipal.pdf',
+          size: 518200,
+          type: 'application/pdf',
+          base64: createDemoPdfBase64('Acreditacion Operativa')
+        });
+        hideStepError();
+      });
+
+      function showStepError(msg) {
+        errorAlertText.textContent = msg;
+        errorAlert.classList.remove('hidden');
+        errorAlert.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      function hideStepError() {
+        errorAlert.classList.add('hidden');
+      }
+
+      function clearFieldErrors(stepNum) {
+        const stepEl = document.getElementById('step-' + stepNum);
+        if (!stepEl) return;
+        stepEl.querySelectorAll('.has-error').forEach(el => el.classList.remove('has-error'));
+        const platErr = document.getElementById('plataformas-error');
+        if (platErr) platErr.style.display = 'none';
+      }
+
+      function setFieldError(inputId, hasError) {
+        const el = document.getElementById(inputId);
+        if (!el) return;
+        const field = el.closest('.field');
+        if (field) field.classList.toggle('has-error', hasError);
+      }
+
+      function validateStep(stepNum) {
+        clearFieldErrors(stepNum);
+        hideStepError();
+        let valid = true;
+
+        if (stepNum === 1) {
+          const mod = getSelectedModality();
+          const requiredIds = ['nombreComercial', 'fechaInicio', 'telefonoContacto', 'correoContacto', 'capacidadHuespedes', 'calle', 'codigoPostal', 'colonia', 'municipio', 'estado'];
+          if (mod === 'hotel' || mod === 'mixto') {
+            requiredIds.push('subcategoriaHotel', 'numHabitaciones');
+          }
+          if (mod === 'plataforma' || mod === 'mixto') {
+            requiredIds.push('tipoInmueble', 'numUnidades');
+            const checkedPlats = document.querySelectorAll('input[name="plataformas"]:checked');
+            if (checkedPlats.length === 0) {
+              document.getElementById('plataformas-error').style.display = 'block';
+              valid = false;
+            }
+          }
+
+          requiredIds.forEach(id => {
+            const el = document.getElementById(id);
+            const val = el ? el.value.trim() : '';
+            if (!val) {
+              setFieldError(id, true);
+              valid = false;
+            } else if (id === 'correoContacto' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+              setFieldError(id, true);
+              valid = false;
+            }
+          });
+
+          if (!valid) {
+            showStepError('Complete los campos obligatorios de la sección de Establecimiento y Ubicación para continuar.');
+          }
+        }
+
+        if (stepNum === 2) {
+          const requiredIds = ['idFiscal', 'razonSocial', 'regimenFiscal', 'estatusISH'];
+          if (tipoPersonaEl.value === 'moral') {
+            requiredIds.push('repNombre', 'repIdentificacion');
+          }
+          if (!mismoDomicilioEl.checked) {
+            requiredIds.push('fiscalDireccion');
+          }
+
+          requiredIds.forEach(id => {
+            const el = document.getElementById(id);
+            const val = el ? el.value.trim() : '';
+            if (!val) {
+              setFieldError(id, true);
+              valid = false;
+            } else if (id === 'idFiscal' && !/^[A-Za-z0-9]{9,15}$/.test(val.replace(/\s+/g, ''))) {
+              setFieldError(id, true);
+              valid = false;
+            }
+          });
+
+          if (!valid) {
+            showStepError('Verifique los datos fiscales obligatorios y asegúrese de que la clave fiscal tenga un formato válido.');
+          }
+        }
+
+        if (stepNum === 3) {
+          const requiredDocs = ['constanciaFiscal', 'opinionCumplimiento', 'identificacionOficial', 'comprobanteDomicilio'];
+          requiredDocs.forEach(key => {
+            if (!uploadedDocs[key]) {
+              document.getElementById('doc-card-' + key).classList.add('has-error');
+              valid = false;
+            }
+          });
+          if (!valid) {
+            showStepError('Debe adjuntar los 4 documentos fiscales y legales obligatorios (o utilizar el botón de carga de prueba) para continuar.');
+          }
+        }
+
+        if (stepNum === 4) {
+          const d1 = document.getElementById('declaraVerdad').checked;
+          const d2 = document.getElementById('aceptaPrivacidad').checked;
+          if (!d1 || !d2) {
+            valid = false;
+            showStepError('Debe aceptar la declaración bajo protesta de decir verdad y el Aviso de Privacidad Integral para enviar el registro.');
+          }
+        }
+
+        return valid;
+      }
+
+      function goToStep(stepNum) {
+        currentStep = stepNum;
+        hideStepError();
+
+        formSteps.forEach(s => s.classList.remove('active'));
+        const target = document.getElementById('step-' + stepNum);
+        if (target) target.classList.add('active');
+
+        stepperItems.forEach(item => {
+          const s = Number(item.dataset.step);
+          item.classList.remove('active', 'completed');
+          if (s === stepNum) item.classList.add('active');
+          else if (s < stepNum) item.classList.add('completed');
+        });
+
+        const pct = stepNum * 25;
+        document.getElementById('sidebar-step-text').textContent = `Paso ${stepNum} de 4`;
+        document.getElementById('sidebar-pct-text').textContent = `${pct}%`;
+        document.getElementById('sidebar-progress-bar').style.width = `${pct}%`;
+
+        stepperContainer.classList.remove('hidden');
+        formFooter.classList.remove('hidden');
+        btnPrev.classList.toggle('hidden', stepNum === 1);
+        btnNext.classList.toggle('hidden', stepNum === 4);
+        btnSubmit.classList.toggle('hidden', stepNum !== 4);
+
+        if (stepNum === 4) {
+          renderReviewSummary();
+        }
+
+        window.scrollTo({ top: 180, behavior: 'smooth' });
+      }
+
+      btnNext.addEventListener('click', () => {
+        if (validateStep(currentStep)) {
+          saveDraft();
+          goToStep(currentStep + 1);
+        }
+      });
+
+      btnPrev.addEventListener('click', () => {
+        if (currentStep > 1) {
+          goToStep(currentStep - 1);
+        }
+      });
+
+      stepperItems.forEach(item => {
+        item.addEventListener('click', () => {
+          const targetStep = Number(item.dataset.step);
+          if (targetStep < currentStep) {
+            goToStep(targetStep);
+          } else if (targetStep === currentStep + 1 && validateStep(currentStep)) {
+            goToStep(targetStep);
+          }
+        });
+      });
+
+      function collectFormData() {
+        const mod = getSelectedModality();
+        const modLabels = {
+          hotel: 'Hotelería Tradicional',
+          plataforma: 'Alojamiento Digital (Airbnb)',
+          mixto: 'Operador Mixto / Gestora'
+        };
+        const plataformas = Array.from(document.querySelectorAll('input[name="plataformas"]:checked')).map(c => c.value);
+        const calle = document.getElementById('calle').value.trim();
+        const colonia = document.getElementById('colonia').value.trim();
+        const municipio = document.getElementById('municipio').value.trim();
+        const estado = document.getElementById('estado').value.trim();
+        const cp = document.getElementById('codigoPostal').value.trim();
+        const ubicacion = `${calle}, Col. ${colonia}, ${municipio}, ${estado}, C.P. ${cp}`;
+
+        const docNames = Object.values(uploadedDocs).filter(Boolean).map(d => d.name);
+
+        return {
+          modalidad: mod,
+          modalidadLabel: modLabels[mod],
+          nombreComercial: document.getElementById('nombreComercial').value.trim(),
+          fechaInicio: document.getElementById('fechaInicio').value,
+          telefonoContacto: document.getElementById('telefonoContacto').value.trim(),
+          correoContacto: document.getElementById('correoContacto').value.trim(),
+          subcategoriaHotel: document.getElementById('subcategoriaHotel').value,
+          clasificacionEstrellas: document.getElementById('clasificacionEstrellas').value,
+          numHabitaciones: document.getElementById('numHabitaciones').value,
+          plataformas,
+          tipoInmueble: document.getElementById('tipoInmueble').value,
+          numUnidades: document.getElementById('numUnidades').value,
+          regimenCondominio: document.getElementById('regimenCondominio').value,
+          urlAnuncio: document.getElementById('urlAnuncio').value.trim(),
+          capacidadHuespedes: document.getElementById('capacidadHuespedes').value,
+          numEmpleados: document.getElementById('numEmpleados').value || '0',
+          ubicacion,
+          tipoPersona: tipoPersonaEl.value,
+          idFiscal: document.getElementById('idFiscal').value.trim().toUpperCase(),
+          razonSocial: document.getElementById('razonSocial').value.trim(),
+          regimenFiscal: document.getElementById('regimenFiscal').value,
+          repNombre: document.getElementById('repNombre').value.trim(),
+          repIdentificacion: document.getElementById('repIdentificacion').value.trim().toUpperCase(),
+          domicilioFiscal: mismoDomicilioEl.checked ? ubicacion : document.getElementById('fiscalDireccion').value.trim(),
+          estatusISH: document.getElementById('estatusISH').value,
+          folioISH: document.getElementById('folioISH').value.trim().toUpperCase() || 'No especificado',
+          emiteFactura: document.getElementById('emiteFactura').value,
+          ingresosEstimados: document.getElementById('ingresosEstimados').value,
+          documentos: docNames,
+          archivos: uploadedDocs
+        };
+      }
+
+      function escapeHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, s => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[s]));
+      }
+
+      function renderReviewSummary() {
+        const d = collectFormData();
+        let modalRows = '';
+        if (d.modalidad === 'hotel' || d.modalidad === 'mixto') {
+          modalRows += `
+            <tr><th>Categoría Hotelera</th><td>${escapeHtml(d.subcategoriaHotel)} (${escapeHtml(d.clasificacionEstrellas)})</td></tr>
+            <tr><th>Habitaciones</th><td>${escapeHtml(d.numHabitaciones)} habitaciones</td></tr>
+          `;
+        }
+        if (d.modalidad === 'plataforma' || d.modalidad === 'mixto') {
+          modalRows += `
+            <tr><th>Plataformas Digitales</th><td>${escapeHtml(d.plataformas.join(', '))}</td></tr>
+            <tr><th>Tipo de Inmueble y Unidades</th><td>${escapeHtml(d.tipoInmueble)} · ${escapeHtml(d.numUnidades)} unidad(es)</td></tr>
+          `;
+        }
+
+        const html = `
+          <div class="summary-block">
+            <div class="summary-block-header">
+              <h3>1. Establecimiento y Operación</h3>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="window.__sirhatGoStep(1)">Editar</button>
+            </div>
+            <table class="summary-table">
+              <tr><th>Modalidad</th><td><strong>${escapeHtml(d.modalidadLabel)}</strong></td></tr>
+              <tr><th>Nombre Comercial</th><td>${escapeHtml(d.nombreComercial)}</td></tr>
+              ${modalRows}
+              <tr><th>Capacidad Máxima</th><td>${escapeHtml(d.capacidadHuespedes)} huéspedes</td></tr>
+              <tr><th>Ubicación</th><td>${escapeHtml(d.ubicacion)}</td></tr>
+              <tr><th>Contacto Oficial</th><td>${escapeHtml(d.correoContacto)} · ${escapeHtml(d.telefonoContacto)}</td></tr>
+            </table>
+          </div>
+
+          <div class="summary-block">
+            <div class="summary-block-header">
+              <h3>2. Información Fiscal y Tributaria</h3>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="window.__sirhatGoStep(2)">Editar</button>
+            </div>
+            <table class="summary-table">
+              <tr><th>Contribuyente</th><td>${escapeHtml(d.razonSocial)} (${d.tipoPersona === 'moral' ? 'Persona Moral' : 'Persona Física'})</td></tr>
+              <tr><th>Clave Fiscal (RFC/NIF/RUC)</th><td><code style="font-family:var(--font-mono); font-weight:700;">${escapeHtml(d.idFiscal)}</code></td></tr>
+              <tr><th>Régimen Fiscal</th><td>${escapeHtml(d.regimenFiscal)}</td></tr>
+              ${d.tipoPersona === 'moral' ? `<tr><th>Representante Legal</th><td>${escapeHtml(d.repNombre)} (${escapeHtml(d.repIdentificacion)})</td></tr>` : ''}
+              <tr><th>Domicilio Fiscal</th><td>${escapeHtml(d.domicilioFiscal)}</td></tr>
+              <tr><th>Impuesto sobre Hospedaje</th><td>${escapeHtml(d.estatusISH)} · Padrón: ${escapeHtml(d.folioISH)}</td></tr>
+              <tr><th>Facturación Electrónica</th><td>${escapeHtml(d.emiteFactura)}</td></tr>
+            </table>
+          </div>
+
+          <div class="summary-block">
+            <div class="summary-block-header">
+              <h3>3. Documentación Adjunta (${d.documentos.length} archivos)</h3>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="window.__sirhatGoStep(3)">Editar</button>
+            </div>
+            <table class="summary-table">
+              <tr><th>Expediente Digital</th><td>${d.documentos.map(f => `<span class="badge badge-success" style="margin:2px 4px 2px 0;">✓ ${escapeHtml(f)}</span>`).join('')}</td></tr>
+            </table>
+          </div>
+        `;
+        document.getElementById('review-summary-container').innerHTML = html;
+      }
+
+      window.__sirhatGoStep = goToStep;
+
+      function buildReceiptHTML(rec) {
+        const pdfLinkHtml = rec.acusePdfUrl
+          ? `<tr><th>Acuse Digital en Nube</th><td><a href="${escapeHtml(rec.acusePdfUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--gov-navy); font-weight:700; text-decoration:underline;">Abrir Acuse Oficial en PDF (Google Drive) ↗</a></td></tr>`
+          : '';
+
+        return `
+          <div class="receipt-header">
+            <div>
+              <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--gov-gold); font-weight:700;">Secretaría de Turismo · Padrón Oficial</div>
+              <h2 style="margin:4px 0 2px; font-family:var(--font-serif); color:var(--gov-navy); font-size:21px;">Acuse de Inscripción al Registro Turístico</h2>
+              <div style="font-size:12.5px; color:var(--gov-ink-secondary);">Fecha y hora de emisión: ${escapeHtml(rec.fechaRegistro)}</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:11px; text-transform:uppercase; color:var(--gov-ink-muted); font-weight:600; margin-bottom:4px;">Folio Oficial Asignado</div>
+              <div class="receipt-folio">${escapeHtml(rec.folio)}</div>
+            </div>
+          </div>
+
+          <table class="summary-table" style="border:1px solid var(--gov-border); border-radius:4px;">
+            <tr><th>Estatus del Trámite</th><td><span class="badge badge-success">● ${escapeHtml(rec.estatus)}</span></td></tr>
+            <tr><th>Establecimiento / Alojamiento</th><td><strong>${escapeHtml(rec.nombreComercial)}</strong></td></tr>
+            <tr><th>Modalidad Registrada</th><td>${escapeHtml(rec.modalidadLabel)}</td></tr>
+            <tr><th>Titular / Razón Social</th><td>${escapeHtml(rec.razonSocial)}</td></tr>
+            <tr><th>Clave de Registro Fiscal</th><td><code style="font-family:var(--font-mono); font-weight:700;">${escapeHtml(rec.idFiscal)}</code></td></tr>
+            <tr><th>Régimen Fiscal</th><td>${escapeHtml(rec.regimenFiscal)}</td></tr>
+            <tr><th>Impuesto sobre Hospedaje</th><td>${escapeHtml(rec.estatusISH)}</td></tr>
+            <tr><th>Ubicación</th><td>${escapeHtml(rec.ubicacion)}</td></tr>
+            <tr><th>Documentos Recibidos</th><td>${rec.documentos.length} archivos verificados (${escapeHtml(rec.documentos.join(', '))})</td></tr>
+            ${pdfLinkHtml}
+          </table>
+
+          <div class="receipt-seal">
+            <svg width="68" height="68" viewBox="0 0 68 68" aria-label="Código QR de verificación institucional" style="flex-shrink:0; border:1px solid var(--gov-border); background:#fff; padding:4px;">
+              <rect x="4" y="4" width="18" height="18" fill="#13294B"/><rect x="7" y="7" width="12" height="12" fill="#fff"/><rect x="10" y="10" width="6" height="6" fill="#13294B"/>
+              <rect x="46" y="4" width="18" height="18" fill="#13294B"/><rect x="49" y="7" width="12" height="12" fill="#fff"/><rect x="52" y="10" width="6" height="6" fill="#13294B"/>
+              <rect x="4" y="46" width="18" height="18" fill="#13294B"/><rect x="7" y="49" width="12" height="12" fill="#fff"/><rect x="10" y="52" width="6" height="6" fill="#13294B"/>
+              <rect x="28" y="8" width="6" height="6" fill="#13294B"/><rect x="36" y="14" width="6" height="6" fill="#13294B"/>
+              <rect x="28" y="26" width="12" height="12" fill="#A68347"/><rect x="10" y="28" width="8" height="8" fill="#13294B"/>
+              <rect x="48" y="28" width="10" height="6" fill="#13294B"/><rect x="28" y="46" width="8" height="8" fill="#13294B"/>
+              <rect x="42" y="42" width="14" height="6" fill="#13294B"/><rect x="46" y="54" width="14" height="8" fill="#13294B"/>
+            </svg>
+            <div>
+              <div style="font-size:12px; font-weight:700; color:var(--gov-navy); margin-bottom:4px;">Sello Digital de Validación Institucional</div>
+              <div class="seal-hash">${escapeHtml(rec.selloDigital)}</div>
+              <div style="font-size:11.5px; color:var(--gov-ink-muted); margin-top:4px;">Este acuse acredita la inscripción ante la Secretaría de Turismo. Conserve su folio para exhibirlo en su establecimiento o perfil de plataforma digital.</div>
+            </div>
+          </div>
+        `;
+      }
+
+      formEl.addEventListener('submit', async e => {
+        e.preventDefault();
+        if (!validateStep(4)) return;
+
+        const originalBtnText = btnSubmit.textContent;
+        btnSubmit.disabled = true;
+        btnPrev.disabled = true;
+        btnResetDraft.disabled = true;
+        btnSubmit.textContent = 'Subiendo expediente a Google Drive...';
+        hideStepError();
+
+        try {
+          const payload = collectFormData();
+
+          const response = await fetch(GAS_WEBAPP_URL, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'text/plain;charset=utf-8'
+            },
+            body: JSON.stringify(payload)
+          });
+
+          const result = await response.json();
+
+          if (!result || !result.ok || !result.record) {
+            throw new Error(result && result.error ? result.error : 'Respuesta inválida del servidor.');
+          }
+
+          const record = result.record;
+          lastSubmittedRecord = record;
+          saveRecordToLocalPadron(record);
+          cachedRemoteRecords = null;
+          try { localStorage.removeItem(STORAGE_DRAFT_KEY); } catch (err) {}
+
+          document.getElementById('receipt-content').innerHTML = buildReceiptHTML(record);
+
+          formSteps.forEach(s => s.classList.remove('active'));
+          document.getElementById('step-receipt').classList.add('active');
+          stepperContainer.classList.add('hidden');
+          formFooter.classList.add('hidden');
+
+          document.getElementById('sidebar-step-text').textContent = 'Trámite Concluido';
+          document.getElementById('sidebar-pct-text').textContent = '100%';
+          document.getElementById('sidebar-progress-bar').style.width = '100%';
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        } catch (err) {
+          console.error('Error al enviar registro:', err);
+          showStepError('Ocurrió un error al guardar el expediente en el servidor: ' + err.message + '. Verifique su conexión e intente nuevamente.');
+        } finally {
+          btnSubmit.disabled = false;
+          btnPrev.disabled = false;
+          btnResetDraft.disabled = false;
+          btnSubmit.textContent = originalBtnText;
+        }
+      });
+
+      document.getElementById('btn-print-receipt').addEventListener('click', () => window.print());
+
+      document.getElementById('btn-download-json').addEventListener('click', () => {
+        if (!lastSubmittedRecord) return;
+        const cleanExport = { ...lastSubmittedRecord };
+        delete cleanExport.archivos;
+        const blob = new Blob([JSON.stringify(cleanExport, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${lastSubmittedRecord.folio}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      function resetAllForm() {
+        formEl.reset();
+        Object.keys(uploadedDocs).forEach(k => setUploadedFile(k, null));
+        updateModalityUI();
+        updateTipoPersonaUI();
+        updateDomicilioFiscalUI();
+        try { localStorage.removeItem(STORAGE_DRAFT_KEY); } catch (e) {}
+        goToStep(1);
+      }
+
+      document.getElementById('btn-new-registration').addEventListener('click', resetAllForm);
+      btnResetDraft.addEventListener('click', () => {
+        if (confirm('¿Desea limpiar todos los campos del borrador actual?')) {
+          resetAllForm();
+        }
+      });
+
+      function saveDraft() {
+        try {
+          const fields = {};
+          formEl.querySelectorAll('input, select, textarea').forEach(el => {
+            if (el.type === 'file') return;
+            if (el.type === 'radio') {
+              if (el.checked) fields[el.name] = el.value;
+            } else if (el.type === 'checkbox') {
+              if (el.name === 'plataformas') {
+                fields.plataformas = Array.from(document.querySelectorAll('input[name="plataformas"]:checked')).map(c => c.value);
+              } else {
+                fields[el.id] = el.checked;
+              }
+            } else if (el.id) {
+              fields[el.id] = el.value;
+            }
+          });
+          localStorage.setItem(STORAGE_DRAFT_KEY, JSON.stringify(fields));
+        } catch (e) {}
+      }
+
+      function restoreDraft() {
+        try {
+          const raw = localStorage.getItem(STORAGE_DRAFT_KEY);
+          if (!raw) return;
+          const fields = JSON.parse(raw);
+          Object.keys(fields).forEach(key => {
+            if (key === 'modalidad') {
+              const r = document.querySelector(`input[name="modalidad"][value="${fields[key]}"]`);
+              if (r) r.checked = true;
+            } else if (key === 'plataformas' && Array.isArray(fields[key])) {
+              document.querySelectorAll('input[name="plataformas"]').forEach(cb => {
+                cb.checked = fields[key].includes(cb.value);
+              });
+            } else {
+              const el = document.getElementById(key);
+              if (!el) return;
+              if (el.type === 'checkbox') el.checked = Boolean(fields[key]);
+              else el.value = fields[key];
+            }
+          });
+        } catch (e) {}
+      }
+
+      formEl.addEventListener('input', saveDraft);
+      formEl.addEventListener('change', saveDraft);
+
+      const padronTbody = document.getElementById('padron-tbody');
+      const lookupInput = document.getElementById('lookup-input');
+      const lookupFeedback = document.getElementById('lookup-feedback');
+      const lookupDetailPanel = document.getElementById('lookup-detail-panel');
+
+      function renderPadronTable(records) {
+        lookupDetailPanel.classList.add('hidden');
+        if (!records || !records.length) {
+          padronTbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:24px; color:var(--gov-ink-muted);">No se encontraron registros que coincidan con la búsqueda.</td></tr>';
+          return;
+        }
+        padronTbody.innerHTML = records.map(r => `
+          <tr>
+            <td><code style="font-family:var(--font-mono); font-weight:700; color:var(--gov-navy);">${escapeHtml(r.folio)}</code></td>
+            <td><strong>${escapeHtml(r.nombreComercial)}</strong><br /><span style="font-size:12px; color:var(--gov-ink-muted);">${escapeHtml(r.razonSocial)}</span></td>
+            <td>${escapeHtml(r.modalidadLabel)}</td>
+            <td><code style="font-family:var(--font-mono);">${escapeHtml(r.idFiscal)}</code></td>
+            <td>${escapeHtml(r.fechaRegistro)}</td>
+            <td><span class="badge badge-success">${escapeHtml(r.estatus)}</span></td>
+            <td><button type="button" class="btn btn-secondary btn-sm" data-inspect-folio="${escapeHtml(r.folio)}">Ver Acuse</button></td>
+          </tr>
+        `).join('');
+      }
+
+      async function executeSearch() {
+        const q = lookupInput.value.trim().toLowerCase();
+        const all = cachedRemoteRecords || await fetchPadronFromServer();
+        if (!q) {
+          lookupFeedback.classList.add('hidden');
+          renderPadronTable(all);
+          return;
+        }
+        const filtered = all.filter(r =>
+          (r.folio || '').toLowerCase().includes(q) ||
+          (r.idFiscal || '').toLowerCase().includes(q) ||
+          (r.nombreComercial || '').toLowerCase().includes(q) ||
+          (r.razonSocial || '').toLowerCase().includes(q)
+        );
+        lookupFeedback.classList.remove('hidden');
+        lookupFeedback.textContent = `Se encontraron ${filtered.length} registro(s) para "${lookupInput.value.trim()}".`;
+        renderPadronTable(filtered);
+      }
+
+      document.getElementById('btn-lookup-search').addEventListener('click', executeSearch);
+      lookupInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') executeSearch();
+      });
+      document.getElementById('btn-lookup-clear').addEventListener('click', async () => {
+        lookupInput.value = '';
+        lookupFeedback.classList.add('hidden');
+        const all = await fetchPadronFromServer();
+        renderPadronTable(all);
+      });
+
+      padronTbody.addEventListener('click', async e => {
+        const btn = e.target.closest('[data-inspect-folio]');
+        if (!btn) return;
+        const folio = btn.dataset.inspectFolio;
+        const sourceList = cachedRemoteRecords || getLocalPadron();
+        const rec = sourceList.find(r => r.folio === folio);
+        if (!rec) return;
+        lookupDetailPanel.classList.remove('hidden');
+        lookupDetailPanel.innerHTML = `
+          <div class="receipt-box">${buildReceiptHTML(rec)}</div>
+          <div style="margin-top:12px; text-align:right;">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-close-detail">Cerrar vista de acuse</button>
+          </div>
+        `;
+        document.getElementById('btn-close-detail').addEventListener('click', () => {
+          lookupDetailPanel.classList.add('hidden');
+        });
+        lookupDetailPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      restoreDraft();
+      updateModalityUI();
+      updateTipoPersonaUI();
+      updateDomicilioFiscalUI();
+      renderPadronTable(getLocalPadron());
+    })();
+  </script>
+</body>
+</html>
